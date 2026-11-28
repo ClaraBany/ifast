@@ -113,23 +113,23 @@ export default function Dashboard() {
           title="Pedidos Pendentes"
           data={data?.openRequests}
           sub="No momento"
-          /> 
-          <DashboardKPI
+        />
+        <DashboardKPI
           icon={<img src={OfferIcon} alt="" className="size-6 object-contain" />}
           color="primary"
           title="Caronas Disponíveis"
           data={data?.openRides}
           sub="No momento"
         />
-        </section>
+      </section>
 
-     <section className="grid grid-cols-1 items-start gap-4 rounded-2xl bg-white p-4 box-shadow md:grid-cols-[auto_1fr]">
+      <section className="grid grid-cols-1 items-start gap-4 rounded-2xl bg-white p-4 box-shadow md:grid-cols-[auto_1fr]">
         <div className="flex items-center gap-2">
           <CalendarDays size={20} className="text-slate-700" />
           <h3 className="text-slate-900">Selecione o tempo</h3>
         </div>
 
-        <div className="flex-column gap-4 w-full md:ml-auto md:w-fit">
+        <div className="flex-column w-full gap-4 md:ml-auto md:w-fit">
           <div className="flex flex-wrap items-center gap-2 md:justify-end">
             {Object.values(DashboardPreset).map((value) => (
               <label
@@ -150,12 +150,9 @@ export default function Dashboard() {
           </div>
 
           {preset === DashboardPreset.CUSTOM && (
-            <form
-              className=" w-full rounded-xl bg-neutral-light/60 p-3"
-              onSubmit={handleSubmit(applyCustomPeriod)}
-            >
+            <form className="w-full rounded-xl bg-neutral-light/60 p-3" onSubmit={handleSubmit(applyCustomPeriod)}>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div className="field ">
+                <div className="field">
                   <input
                     {...register("startDate")}
                     id="dashboard-start-date"
@@ -194,31 +191,30 @@ export default function Dashboard() {
       ) : (
         <>
           <section className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            
             <DashboardKPI
-          icon={<Users className="size-5" />}
-          color="tertiary"
-          title="Usuários cadastrado"
-          data={data?.registeredUsers}
-          sub="No período selecionado"
-        />
+              icon={<Users className="size-5" />}
+              color="tertiary"
+              title="Usuários cadastrado"
+              data={data?.registeredUsers}
+              sub="No período selecionado"
+            />
 
-        <DashboardKPI
-          icon={<CircleCheckBig className="size-5" />}
-          color="secondary"
-          title="Caronas concluídas"
-          data={data?.completedRides}
-          sub="No período selecionado"
-        />
+            <DashboardKPI
+              icon={<CircleCheckBig className="size-5" />}
+              color="secondary"
+              title="Caronas concluídas"
+              data={data?.completedRides}
+              sub="No período selecionado"
+            />
 
-         <DashboardKPI
-          icon={<CircleX className="size-5" />}
-          color="danger"
-          title="Caronas canceladas"
-          data={data?.cancelledRides}
-          sub="No período selecionado"
-        />
-        </section>
+            <DashboardKPI
+              icon={<CircleX className="size-5" />}
+              color="danger"
+              title="Caronas canceladas"
+              data={data?.cancelledRides}
+              sub="No período selecionado"
+            />
+          </section>
 
           <section className="flex-column gap-5">
             <h3>Relatórios</h3>

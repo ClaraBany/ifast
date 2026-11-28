@@ -18,18 +18,10 @@ const colors: Record<DashboardKPIColor, { icon: string; value: string }> = {
   danger: { icon: "bg-danger", value: "text-danger" },
 };
 
-export default function DashboardKPI({
-  icon,
-  color,
-  title,
-  data,
-  sub,
-}: DashboardKPIProps) {
+export default function DashboardKPI({ icon, color, title, data, sub }: DashboardKPIProps) {
   return (
     <div className="flex-center gap-10 rounded-2xl bg-white p-4 box-shadow">
-      <div className={`flex-center rounded-full ${colors[color].icon} size-12 text-white`}>
-        {icon}
-      </div>
+      <div className={`flex-center rounded-full ${colors[color].icon} size-12 text-white`}>{icon}</div>
       <div className="flex-column">
         <p className="text-label">{title}</p>
         <h1 className={colors[color].value}>{data}</h1>
