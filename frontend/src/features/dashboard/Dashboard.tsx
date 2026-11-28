@@ -92,6 +92,8 @@ export default function Dashboard() {
     }))
     .sort((a, b) => b.count - a.count);
 
+  const neighborhoodChartHeight = Math.max(neighborhoodData.length * 40 + 50, 256);
+
   const weekdayData = Object.entries(dashboardWeekdayLabels).map(([weekday, label]) => {
     const point = data?.ridesByWeekdays.find((item) => item.label === weekday);
 
@@ -218,10 +220,10 @@ export default function Dashboard() {
 
           <section className="flex-column gap-5">
             <h3>Relatórios</h3>
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
               <article className="rounded-2xl bg-white p-4 box-shadow">
                 <p className="text-label">Distribuição de Caronas por Turno</p>
-                <div className="mt-4 h-64">
+                <div className="mt-4" style={{ height: neighborhoodChartHeight }}>
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={periodData}>
                       <CartesianGrid strokeDasharray="3 3" />
@@ -241,13 +243,19 @@ export default function Dashboard() {
               </article>
 
               <article className="rounded-2xl bg-white p-4 box-shadow">
-                <p className="text-label">Ranking de Regiões - Origem da carona</p>
-                <div className="mt-4 h-64">
+                <h4 className="text-slate-900">Caronas por bairro</h4>
+
+                <div className="mt-4" style={{ height: neighborhoodChartHeight }}>
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={neighborhoodData} layout="vertical">
                       <CartesianGrid strokeDasharray="3 3" />
                       <XAxis type="number" allowDecimals={false} />
-                      <YAxis type="category" dataKey="label" width={70} />
+                      <YAxis
+                        type="category"
+                        dataKey="label"
+                        width={90}
+                        interval={0}
+                      />
                       <Tooltip />
                       <Bar
                         dataKey="count"
@@ -255,6 +263,7 @@ export default function Dashboard() {
                         fill="var(--color-secondary)"
                         activeBar={{ fill: "var(--color-primary)" }}
                         radius={[0, 6, 6, 0]}
+                        barSize={30}
                       />
                     </BarChart>
                   </ResponsiveContainer>
