@@ -243,7 +243,7 @@ export default function Dashboard() {
               </article>
 
               <article className="rounded-2xl bg-white p-4 box-shadow">
-                <h4 className="text-slate-900">Caronas por bairro</h4>
+                <p className="text-label">Caronas por bairro</p>
 
                 <div className="mt-4" style={{ height: neighborhoodChartHeight }}>
                   <ResponsiveContainer width="100%" height="100%">
