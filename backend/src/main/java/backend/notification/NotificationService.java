@@ -1,8 +1,8 @@
 package backend.notification;
 
+import backend.notification.dto.CreateNotificationDto;
 import backend.notification.dto.NotificationDto;
 import backend.notification.dto.NotificationPageDto;
-import backend.ride_offer.RideOffer;
 import backend.user.User;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.data.domain.Pageable;
@@ -32,18 +32,18 @@ public class NotificationService {
     }
 
     @Transactional
-    public void createForUsers(String title, String message, RideOffer rideOffer, Collection<User> users) {
+    public void createForUsers(CreateNotificationDto dto, Collection<User> users) {
         List<Notification> notifications = users.stream()
                 .distinct()
-                .map(user -> new Notification(title, message, rideOffer, user))
+                .map(user -> new Notification(dto, user))
                 .toList();
 
         notificationRepository.saveAll(notifications);
     }
 
     @Transactional
-    public void create(String title, String message, RideOffer rideOffer, User user) {
-        createForUsers(title, message, rideOffer, List.of(user));
+    public void create(CreateNotificationDto dto, User user) {
+        createForUsers(dto, List.of(user));
     }
 
     @Transactional

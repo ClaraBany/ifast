@@ -4,6 +4,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 import backend.notification.NotificationService;
+import backend.notification.dto.CreateNotificationDto;
 import org.springframework.stereotype.Service;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.transaction.annotation.Transactional;
@@ -105,7 +106,8 @@ public class RideBookingService {
 
         String message = user.getName() + " solicitou uma vaga na sua oferta do dia " +
                 rideOffer.getDepartureDateTime().format(DateTimeFormatter.ofPattern("dd/MM"));
-        notificationService.create("Vaga Solicitada", message, rideOffer, rideOffer.getDriver());
+        CreateNotificationDto dto = new CreateNotificationDto("Vaga Solicitada", message, rideOffer);
+        notificationService.create(dto, rideOffer.getDriver());
 
         return new IdResponseDto(rideBooking.getId());
     }
@@ -141,7 +143,8 @@ public class RideBookingService {
 
         String message = user.getName() + " ofertou uma carona para seu pedido do dia " +
                 rideRequest.getDesiredDepartureStart().format(DateTimeFormatter.ofPattern("dd/MM"));
-        notificationService.create("Carona Ofertada", message, rideOffer, rideRequest.getRequester());
+        CreateNotificationDto notificationDto = new CreateNotificationDto("Carona Ofertada", message, rideOffer);
+        notificationService.create(notificationDto, rideRequest.getRequester());
 
         return new IdResponseDto(rideBooking.getId());
     }
@@ -169,7 +172,8 @@ public class RideBookingService {
 
         String message = user.getName() + content +
                 rideOffer.getDepartureDateTime().format(DateTimeFormatter.ofPattern("dd/MM"));
-        notificationService.create("Solicitação Aceita", message, rideOffer, receiver);
+        CreateNotificationDto dto = new CreateNotificationDto("Solicitação Aceita", message, rideOffer);
+        notificationService.create(dto, receiver);
     }
 
     @Transactional 
@@ -187,7 +191,8 @@ public class RideBookingService {
 
         String message = user.getName() + content +
                 rideOffer.getDepartureDateTime().format(DateTimeFormatter.ofPattern("dd/MM"));
-        notificationService.create("Solicitação Recusada", message, rideOffer, receiver);
+        CreateNotificationDto dto = new CreateNotificationDto("Solicitação Recusada", message, rideOffer);
+        notificationService.create(dto, receiver);
     }
 
     @Transactional
@@ -208,7 +213,8 @@ public class RideBookingService {
 
             String message = user.getName() + " saiu da sua carona do dia " +
                     rideOffer.getDepartureDateTime().format(DateTimeFormatter.ofPattern("dd/MM"));
-            notificationService.create("Saída da Carona", message, rideOffer, rideOffer.getDriver());
+            CreateNotificationDto dto = new CreateNotificationDto("Saída da Carona", message, rideOffer);
+            notificationService.create(dto, rideOffer.getDriver());
         }
     }
 

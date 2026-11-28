@@ -1,5 +1,6 @@
 package backend.notification;
 
+import backend.notification.dto.CreateNotificationDto;
 import backend.ride_offer.RideOffer;
 import backend.user.User;
 import jakarta.persistence.*;
@@ -45,10 +46,10 @@ public class Notification {
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
-    public Notification(String title, String message, RideOffer rideOffer, User user) {
-        this.title = title;
-        this.message = message;
-        this.rideOffer = rideOffer;
+    public Notification(CreateNotificationDto dto, User user) {
+        this.title = dto.title();
+        this.message = dto.message();
+        this.rideOffer = dto.rideOffer();
         this.user = user;
     }
 

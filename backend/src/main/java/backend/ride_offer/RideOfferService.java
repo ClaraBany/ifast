@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 import backend.notification.NotificationService;
+import backend.notification.dto.CreateNotificationDto;
 import backend.ride_booking.RideBookingRepository;
 import backend.ride_booking.enums.StatusBooking;
 import backend.ride_request.RideRequestRepository;
@@ -92,7 +93,8 @@ public class RideOfferService {
 
         String message = "Surgiu uma carona que corresponde ao seu pedido do dia " +
             rideOffer.getDepartureDateTime().format(DateTimeFormatter.ofPattern("dd/MM"));
-        notificationService.createForUsers("Nova Carona Disponível", message, rideOffer, matchingUsers);
+        CreateNotificationDto dto = new CreateNotificationDto("Nova Carona Disponível", message, rideOffer);
+        notificationService.createForUsers(dto, matchingUsers);
 
         return new IdResponseDto(rideOffer.getId());
     }
@@ -112,7 +114,8 @@ public class RideOfferService {
         );
         String message = rideOffer.getDriver().getName() + " editou a oferta do dia " +
             rideOffer.getDepartureDateTime().format(DateTimeFormatter.ofPattern("dd/MM"));
-        notificationService.createForUsers("Oferta Editada", message, rideOffer, passengers);
+        CreateNotificationDto dto = new CreateNotificationDto("Oferta Editada", message, rideOffer);
+        notificationService.createForUsers(dto, passengers);
 
         return new IdResponseDto(save(rideOffer, rideOfferDto, user, false).getId());
     }
@@ -142,7 +145,8 @@ public class RideOfferService {
         );
         String message = rideOffer.getDriver().getName() + " cancelou a oferta do dia " +
             rideOffer.getDepartureDateTime().format(DateTimeFormatter.ofPattern("dd/MM"));
-        notificationService.createForUsers("Oferta Cancelada", message, rideOffer, passengers);
+        CreateNotificationDto dto = new CreateNotificationDto("Oferta Cancelada", message, rideOffer);
+        notificationService.createForUsers(dto, passengers);
     }
 
     private void validateOffer(CreateRideOfferDto dto) {
