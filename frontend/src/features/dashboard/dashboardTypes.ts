@@ -52,13 +52,3 @@ export const dashboardPresetLabels: Record<DashboardPreset, string> = {
   LAST_YEAR: "1 ano",
   CUSTOM: "Período",
 };
-
-export const dashboardWeekdayLabels: Record<string, string> = {
-  MONDAY: "Seg",
-  TUESDAY: "Ter",
-  WEDNESDAY: "Qua",
-  THURSDAY: "Qui",
-  FRIDAY: "Sex",
-  SATURDAY: "Sáb",
-  SUNDAY: "Dom",
-};

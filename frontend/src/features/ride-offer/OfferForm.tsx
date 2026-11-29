@@ -17,8 +17,10 @@ import { useAuthStore } from "@auth/authStore";
 import NeighborhoodCombobox from "@shared/components/form/NeighborhoodCombobox";
 import { Listbox, ListboxButton, ListboxOption, ListboxOptions } from "@headlessui/react";
 import { getCounterpart, Neighborhoods } from "@shared/types/neighborhoods";
+import { weekdayLabels, workdays } from "@shared/types/weekdays";
 import { getMaxDate, getMinDate } from "@shared/utils/dateLimits";
 import { createForRequest } from "@ride-booking/bookingService";
+import { create as createRecurring } from "@recurring-offer/recurringOfferService";
 
 const isNeighborhood = (value: string | null): value is Neighborhoods =>
   Object.values(Neighborhoods).includes(value as Neighborhoods);
@@ -58,6 +60,8 @@ export default function OfferForm() {
       origin: isNeighborhood(originParam) ? originParam : (userAddress ?? undefined),
       destination: isNeighborhood(destinationParam) ? destinationParam : Neighborhoods.IFNMG,
       isRoundTrip: false,
+      isRecurring: false,
+      daysOfWeek: [],
       date: requestDate ?? getMinDate(),
       seatsCapacity: 1,
     },
@@ -97,6 +101,12 @@ export default function OfferForm() {
     defaultValue: false,
   });
 
+  const isRecurring = useWatch({
+    control,
+    name: "isRecurring",
+    defaultValue: false,
+  });
+
   const { data: offer, isLoading: isLoadingOffer } = useQuery({
     queryKey: ["ride-offers", id],
     queryFn: () => get(Number(id)),
@@ -113,10 +123,16 @@ export default function OfferForm() {
     mutate: saveOffer,
     isPending: isSubmitting,
     data: responseId,
+    variables,
   } = useMutation({
-    mutationFn: (data: z.infer<typeof rideOfferSchema>) => (isEdit ? update(Number(id), data) : create(data)),
-    onSuccess: async (created) => {
-      if (requestId) {
+    mutationFn: (data: z.infer<typeof rideOfferSchema>) => {
+      if (isEdit) return update(Number(id), data);
+      return data.isRecurring ? createRecurring(data) : create(data);
+    },
+    onSuccess: async (created, data) => {
+      if (data.isRecurring) {
+        queryClient.invalidateQueries({ queryKey: ["recurring-offers"] });
+      } else if (requestId) {
         await createForRequest(requestId, { rideOfferId: created.id });
         queryClient.invalidateQueries({ queryKey: ["ride-requests", requestId, "bookings"] });
         queryClient.invalidateQueries({ queryKey: ["ride-offers", Number(created.id), "bookings"] });
@@ -382,6 +398,80 @@ export default function OfferForm() {
             />
             {errors.description && <span>{errors.description.message}</span>}
           </div>
+
+          {!isEdit && !requestId && (
+            <Controller
+              name="isRecurring"
+              control={control}
+              render={({ field }) => (
+                <div className="flex items-center gap-2.5 md:col-span-2">
+                  <Switch.Root
+                    id="isRecurring"
+                    className="switch-root"
+                    checked={field.value}
+                    onCheckedChange={field.onChange}
+                  >
+                    <Switch.Thumb className="switch-thumb" />
+                  </Switch.Root>
+                  <label htmlFor="isRecurring">Oferta Recorrente</label>
+                </div>
+              )}
+            />
+          )}
+
+          {isRecurring && (
+            <>
+              <div className="field">
+                <label>Dias da semana</label>
+                <Controller
+                  name="daysOfWeek"
+                  control={control}
+                  render={({ field }) => {
+                    return (
+                      <div className="flex gap-2" role="group" aria-label="Dias da semana">
+                        {workdays.map((value) => {
+                          const isSelected = field.value?.includes(value) ?? false;
+
+                          return (
+                            <button
+                              key={value}
+                              type="button"
+                              aria-pressed={isSelected}
+                              onClick={() =>
+                                field.onChange(
+                                  isSelected
+                                    ? field.value?.filter((day) => day !== value)
+                                    : [...(field.value ?? []), value],
+                                )
+                              }
+                              className={`min-h-12.5 w-full rounded-lg px-3 text-sm text-slate-900 transition-colors ${
+                                isSelected ? "bg-primary-selected" : "bg-neutral-light"
+                              }`}
+                            >
+                              {weekdayLabels[value]}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    );
+                  }}
+                />
+                {errors.daysOfWeek && <span>{errors.daysOfWeek.message}</span>}
+              </div>
+
+              <div className="field">
+                <label htmlFor="dateLimit">Gerar ofertas até</label>
+                <input
+                  {...register("dateLimit")}
+                  id="dateLimit"
+                  type="date"
+                  min={getMinDate()}
+                  aria-invalid={errors.dateLimit ? "true" : "false"}
+                />
+                {errors.dateLimit && <span>{errors.dateLimit.message}</span>}
+              </div>
+            </>
+          )}
         </section>
 
         <SubmitButton isSubmitting={isSubmitting} text={isEdit ? "Salvar Oferta" : "Criar Oferta"} />
