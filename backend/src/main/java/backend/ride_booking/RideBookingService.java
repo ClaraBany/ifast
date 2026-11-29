@@ -1,7 +1,10 @@
 package backend.ride_booking;
 
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
+import backend.notification.NotificationService;
+import backend.notification.dto.CreateNotificationDto;
 import org.springframework.stereotype.Service;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.transaction.annotation.Transactional;
@@ -31,6 +34,7 @@ public class RideBookingService {
     private final RideBookingRepository rideBookingRepository;
     private final RideOfferRepository rideOfferRepository;
     private final RideRequestRepository rideRequestRepository;
+    private final NotificationService notificationService;
 
     public List<RideBookingDto> getMyBookings(RideListStatus status, User user) {
         List<RideBooking> bookings = status == RideListStatus.CLOSED
@@ -100,6 +104,11 @@ public class RideBookingService {
 
         rideBookingRepository.save(rideBooking);
 
+        String message = user.getName() + " solicitou uma vaga na sua oferta do dia " +
+                rideOffer.getDepartureDateTime().format(DateTimeFormatter.ofPattern("dd/MM"));
+        CreateNotificationDto dto = new CreateNotificationDto("Vaga Solicitada", message, rideOffer);
+        notificationService.create(dto, rideOffer.getDriver());
+
         return new IdResponseDto(rideBooking.getId());
     }
 
@@ -132,6 +141,11 @@ public class RideBookingService {
 
         rideBookingRepository.save(rideBooking);
 
+        String message = user.getName() + " ofertou uma carona para seu pedido do dia " +
+                rideRequest.getDesiredDepartureStart().format(DateTimeFormatter.ofPattern("dd/MM"));
+        CreateNotificationDto notificationDto = new CreateNotificationDto("Carona Ofertada", message, rideOffer);
+        notificationService.create(notificationDto, rideRequest.getRequester());
+
         return new IdResponseDto(rideBooking.getId());
     }
 
@@ -148,12 +162,37 @@ public class RideBookingService {
             rideRequest.accept();
             cancelPendingByRequest(rideRequest);
         }
+
+        boolean initiatedByDriver = rideBooking.getInitiatedBy() == InitiatedBy.DRIVER;
+
+        User receiver = initiatedByDriver ? rideOffer.getDriver()
+                : rideBooking.getPassenger();
+        String content = initiatedByDriver ? " aceitou a oferta de carona do dia "
+                : " aceitou a solicitação para participar da carona do dia ";
+
+        String message = user.getName() + content +
+                rideOffer.getDepartureDateTime().format(DateTimeFormatter.ofPattern("dd/MM"));
+        CreateNotificationDto dto = new CreateNotificationDto("Solicitação Aceita", message, rideOffer);
+        notificationService.create(dto, receiver);
     }
 
     @Transactional 
     public void reject(Long bookingId, User user) {
         RideBooking rideBooking = getPendingBookingForAuthorizedUser(bookingId, user);
         rideBooking.reject();
+
+        RideOffer rideOffer = rideBooking.getRideOffer();
+        boolean initiatedByDriver = rideBooking.getInitiatedBy() == InitiatedBy.DRIVER;
+
+        User receiver = initiatedByDriver ? rideOffer.getDriver()
+                : rideBooking.getPassenger();
+        String content = initiatedByDriver ? " recusou a oferta de carona do dia "
+                : " recusou a solicitação para participar da carona do dia ";
+
+        String message = user.getName() + content +
+                rideOffer.getDepartureDateTime().format(DateTimeFormatter.ofPattern("dd/MM"));
+        CreateNotificationDto dto = new CreateNotificationDto("Solicitação Recusada", message, rideOffer);
+        notificationService.create(dto, receiver);
     }
 
     @Transactional
@@ -165,11 +204,18 @@ public class RideBookingService {
             throw new AccessDeniedException("Você não pode cancelar esta reserva");
         }
 
-        RideOffer offer = booking.getRideOffer();
+        RideOffer rideOffer = booking.getRideOffer();
 
         boolean hadSeat = booking.getStatus() == StatusBooking.ACCEPTED;
         booking.cancel();
-        if (hadSeat) offer.releaseSeat();
+        if (hadSeat) {
+            rideOffer.releaseSeat();
+
+            String message = user.getName() + " saiu da sua carona do dia " +
+                    rideOffer.getDepartureDateTime().format(DateTimeFormatter.ofPattern("dd/MM"));
+            CreateNotificationDto dto = new CreateNotificationDto("Saída da Carona", message, rideOffer);
+            notificationService.create(dto, rideOffer.getDriver());
+        }
     }
 
     @Transactional
