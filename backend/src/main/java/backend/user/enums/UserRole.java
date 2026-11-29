@@ -1,4 +1,4 @@
-package backend.user.dto;
+package backend.user.enums;
 
 public enum UserRole {
     ADMIN,

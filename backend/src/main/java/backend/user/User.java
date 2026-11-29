@@ -6,7 +6,7 @@ import java.util.Collections;
 import java.util.List;
 
 import backend.shared.enums.Neighborhoods;
-import backend.user.dto.UserRole;
+import backend.user.enums.UserRole;
 
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
