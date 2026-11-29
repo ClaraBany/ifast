@@ -29,7 +29,6 @@ import History from "@my-rides/History";
 import Notifications from "@notification/Notifications";
 import RequireAdmin from "@auth/RequireAdmin";
 import Dashboard from "@dashboard/Dashboard";
-import RecurringOfferForm from "@recurring-offer/RecurringOfferForm";
 import RecurringOffers from "@recurring-offer/RecurringOffers";
 
 const queryClient = new QueryClient({
@@ -64,8 +63,7 @@ const router = createBrowserRouter([
           { path: "/offers/:id", element: <OfferDetails /> },
           { path: "/offers/create", element: <OfferForm /> },
           { path: "/offers/:id/edit", element: <OfferForm /> },
-          { path: "/recurring-offers/:id/edit", element: <RecurringOfferForm /> },
-          { path: "/recurring-offers/create", element: <RecurringOfferForm /> },
+          { path: "/recurring-offers/:id/edit", element: <OfferForm recurring /> },
           { path: "/recurring-offers", element: <RecurringOffers /> },
           { path: "/history", element: <History /> },
           { path: "/myrides", element: <MyRides /> },

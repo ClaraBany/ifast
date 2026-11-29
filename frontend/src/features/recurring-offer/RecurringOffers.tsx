@@ -45,7 +45,7 @@ export default function RecurringOffers() {
         </div>
       )}
 
-      <Link to="/recurring-offers/create" className="btn btn-lg fixed right-5 bottom-21 w-fit bg-primary">
+      <Link to="/offers/create?recurring=true" className="btn btn-lg fixed right-5 bottom-21 w-fit bg-primary">
         <Plus size={24} />
         Criar Oferta Recorrente
       </Link>
