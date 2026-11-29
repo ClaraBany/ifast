@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { CalendarDays, CircleCheckBig, CircleX, LoaderCircle, Users } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import RetryError from "@shared/components/RetryError";
@@ -47,16 +47,16 @@ function getPresetFilter(
 export default function Dashboard() {
   const [preset, setPreset] = useState<DashboardPresetValue>(DashboardPreset.ALL);
   const {
+    control,
     register,
     handleSubmit,
-    watch,
     formState: { errors },
   } = useForm<DashboardCustomFilter>({
     resolver: zodResolver(dashboardCustomFilterSchema),
     defaultValues: { startDate: "", endDate: "" },
   });
-  const startDate = watch("startDate");
-  const endDate = watch("endDate");
+  const startDate = useWatch({ control, name: "startDate" });
+  const endDate = useWatch({ control, name: "endDate" });
   const [filter, setFilter] = useState<DashboardFilter>({});
 
   const { data, isLoading, isFetching, isError, refetch } = useQuery({
