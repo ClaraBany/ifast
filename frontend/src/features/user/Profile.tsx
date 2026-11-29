@@ -1,17 +1,17 @@
 import { useAuthStore } from "@auth/authStore";
 import { Link, useParams } from "react-router";
-import { LoaderCircle, SquarePen } from "lucide-react";
+import { Car, LoaderCircle, Mail, MessageCircle, Phone, SquarePen, Users } from "lucide-react";
 import { Ripples } from "react-ripples-continued";
 import { getProfile } from "./userService";
 import { useQuery } from "@tanstack/react-query";
 import RetryError from "@shared/components/RetryError";
 import { PageHeader } from "@shared/components/navigation/PageHeader";
 import ProfilePicture from "@shared/components/ProfilePicture";
-import { NeighborhoodsLabels } from "@shared/types/neighborhoods";
 
 export default function Profile() {
   const authUser = useAuthStore((state) => state.user);
   const { id } = useParams();
+  const isOwnProfile = String(authUser?.id) === id;
 
   const {
     data: profile,
@@ -36,11 +36,27 @@ export default function Profile() {
     return <RetryError onRetry={refetch} isFetching={isFetching} />;
   }
 
+  const phoneDigits = profile.user.phoneNumber?.replace(/\D/g, "");
+  const whatsappUrl = phoneDigits
+    ? `https://wa.me/${phoneDigits.length === 11 ? `55${phoneDigits}` : phoneDigits}`
+    : undefined;
+
   return (
     <>
       <title>Perfil</title>
       <PageHeader title="Perfil">
-        {authUser?.id == id && (
+        {whatsappUrl && !isOwnProfile && (
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="flex-center size-8 rounded-full bg-[#25D366] text-white transition-colors hover:brightness-110"
+            aria-label="Conversar pelo WhatsApp"
+          >
+            <MessageCircle size={24} />
+          </a>
+        )}
+        {isOwnProfile && (
           <Link to={"/profile/edit"} className="icon-btn">
             <SquarePen className="text-secondary" size={24} />
             <Ripples color="var(--ripple-dark)" />
@@ -48,53 +64,61 @@ export default function Profile() {
         )}
       </PageHeader>
 
-      <section className="flex-column items-center gap-1.5">
-        <ProfilePicture url={profile.user.pictureUrl} size="xl" />
-        <h3 className="text-center">{profile.user.name}</h3>
-      </section>
+      <main className="flex-column w-full gap-4">
+        <section className="flex-column items-center gap-1">
+          <ProfilePicture url={profile.user.pictureUrl} size="xl" />
+          <p className="text-center text-lg font-semibold">{profile.user.name}</p>
+        </section>
 
-      <section className="flex-column w-full gap-2.5">
-        <h3>Caronas</h3>
+        <section className="flex-column w-full gap-2">
+          <h3 className="text-lg">Caronas</h3>
 
-        <div className="flex-center gap-4 text-center text-button text-white">
-          <div className="flex-center rounded-lg bg-secondary p-2">
-            <span>
-              {profile.ridesAsDriverCount ?? 0}
-              <br />
-              Motorista
-            </span>
+          <div className="grid grid-cols-2 gap-4">
+            <div className="flex-column gap-1.5 rounded-lg bg-white p-2.5 box-shadow">
+              <div className="flex items-center gap-2.5">
+                <div className="flex-center size-7 rounded-full bg-secondary text-white">
+                  <Car size={16} />
+                </div>
+                <p className="font-semibold text-secondary">{profile.ridesAsDriverCount ?? 0}</p>
+              </div>
+              <p className="text-sm">Como motorista</p>
+            </div>
+
+            <div className="flex-column gap-1.5 rounded-lg bg-white p-2.5 box-shadow">
+              <div className="flex items-center gap-2.5">
+                <div className="flex-center size-7 rounded-full bg-tertiary text-white">
+                  <Users size={16} />
+                </div>
+                <p className="font-semibold text-tertiary">{profile.ridesAsPassengerCount ?? 0}</p>
+              </div>
+              <p className="text-sm">Como passageiro</p>
+            </div>
           </div>
+        </section>
 
-          <div className="flex-center rounded-lg bg-secondary p-2">
-            <span>
-              {profile.ridesAsPassengerCount ?? 0}
-              <br />
-              Passageiro
-            </span>
+        <section className="flex-column w-full gap-2">
+          <h3 className="text-lg">Dados pessoais</h3>
+
+          <div className="flex-column w-full gap-3 rounded-2xl bg-white px-5 py-4">
+            <div className="flex items-center gap-2">
+              <div className="flex-center size-6 shrink-0 rounded-full bg-primary-selected text-primary">
+                <Mail size={14} />
+              </div>
+              <p className="text-sm">
+                <span className="font-medium">Email</span> {profile.user.email}
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="flex-center size-6 shrink-0 rounded-full bg-primary-selected text-primary">
+                <Phone size={14} />
+              </div>
+              <p className="text-sm">
+                <span className="font-medium">Contato</span> {profile.user.phoneNumber ?? "(não definido)"}
+              </p>
+            </div>
           </div>
-        </div>
-      </section>
-
-      <section className="flex-column w-full gap-2.5">
-        <h3>Dados Pessoais</h3>
-
-        <div className="flex-column w-full gap-2.5 rounded-2xl bg-white px-6 py-4">
-          <p>
-            <span className="text-label">Email: </span>
-            {profile.user.email}
-          </p>
-          <p>
-            <span className="text-label">Contato: </span>
-            {profile.user.phoneNumber ?? "(não definido)"}
-          </p>
-          {authUser?.id == id && (
-            <p>
-              <span className="text-label">Endereço: </span>
-              {profile.user.address ? NeighborhoodsLabels[profile.user.address] : "(não definido)"}
-            </p>
-          )}
-        </div>
-      </section>
+        </section>
+      </main>
     </>
   );
 }
