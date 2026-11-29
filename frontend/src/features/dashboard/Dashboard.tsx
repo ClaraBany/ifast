@@ -118,7 +118,7 @@ export default function Dashboard() {
       <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <DashboardKPI
           icon={<img src={RequestIcon} alt="" className="size-6 object-contain" />}
-          color="tertiary"
+          color="pending"
           title="Pedidos Pendentes"
           data={data?.openRequests}
           sub="No momento"
@@ -126,7 +126,7 @@ export default function Dashboard() {
         <DashboardKPI
           icon={<img src={OfferIcon} alt="" className="size-6 object-contain" />}
           color="primary"
-          title="Caronas Disponíveis"
+          title="Caronas Ativas"
           data={data?.openRides}
           sub="No momento"
         />
@@ -202,7 +202,7 @@ export default function Dashboard() {
           <section className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <DashboardKPI
               icon={<Users className="size-5" />}
-              color="pending"
+              color="tertiary"
               title="Usuários Cadastrados"
               data={data?.registeredUsers}
               sub="No período selecionado"
