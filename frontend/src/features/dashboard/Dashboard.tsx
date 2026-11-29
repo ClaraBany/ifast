@@ -139,11 +139,11 @@ export default function Dashboard() {
         </div>
 
         <div className="flex-column w-full gap-4 md:ml-auto md:w-fit">
-          <div className="flex flex-wrap items-center gap-2 md:justify-end">
+          <div className="grid grid-cols-2 gap-2 md:flex md:flex-wrap md:items-center md:justify-end">
             {Object.values(DashboardPreset).map((value) => (
               <label
                 key={value}
-                className="btn btn-sm w-25 cursor-pointer bg-neutral-light transition-all has-checked:bg-primary-selected has-checked:box-shadow"
+                className="btn btn-sm w-full cursor-pointer bg-neutral-light transition-all has-checked:bg-primary-selected has-checked:box-shadow md:w-25"
               >
                 <input
                   type="radio"
