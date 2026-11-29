@@ -1,0 +1,4154 @@
+type: spec.insomnia.rest/5.0
+schema_version: '5.1'
+name: IFast API
+meta:
+  id: wrk_20429b7e729c4442bb0b16e987e58e88
+  created: 1795929686014
+  modified: 1795929686014
+  description: ''
+collection:
+- name: Veículos
+  meta:
+    id: fld_192edddd9e234621b169553b8636ed78
+    created: 1795000000000
+    modified: 1795000000000
+    sortKey: -1794999999998
+    description: ''
+  children:
+  - url: '{{ _.base_url }}/vehicles/{% response ''body'', ''req_bc46de38f76c4a7c875c2d5210198de6'', ''b64::JC5pZA==::46b'', ''no-history'', 60 %}'
+    name: Excluir veículo descartável
+    meta:
+      id: req_2497a127d06e4207987d5a835e117b30
+      created: 1795000000000
+      modified: 1795930721723
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999978
+    method: DELETE
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/vehicles/{% response ''body'', ''req_db55fc2522814ea88837d9cf901ebcd2'', ''b64::JC5pZA==::46b'', ''no-history'', 60 %}'
+    name: Atualizar veículo
+    meta:
+      id: req_24b431c1febe47a9a27d3abf348ec97b
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999982
+    method: PUT
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "model": "Sedan",
+          "color": "Preto",
+          "capacity": 4,
+          "plate": "ABC1D23"
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/vehicles'
+    name: Criar veículo sem modelo/cor
+    meta:
+      id: req_4475f3d2f20f489f97ce8af7e02b938e
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999981
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "capacity": 4
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/vehicles'
+    name: Criar veículo com placa inválida
+    meta:
+      id: req_4d7b72d7d999410eab346a558c4054a2
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999980
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "model": "Hatch",
+          "color": "Azul",
+          "capacity": 4,
+          "plate": "XXXX"
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/vehicles'
+    name: Listar veículos
+    meta:
+      id: req_5fc13662b84d473b82fdf5ae3f7230af
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999984
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/vehicles/{% response ''body'', ''req_bc46de38f76c4a7c875c2d5210198de6'', ''b64::JC5pZA==::46b'', ''never'', 60 %}'
+    name: Obter veículo excluído
+    meta:
+      id: req_b42d9410e48246dda3dcc860046f28ee
+      created: 1795000000000
+      modified: 1795930759438
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999977
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/vehicles'
+    name: Criar veículo descartável
+    meta:
+      id: req_bc46de38f76c4a7c875c2d5210198de6
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999979
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "model": "Moto",
+          "color": "Vermelha",
+          "capacity": 1
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/vehicles/{% response ''body'', ''req_db55fc2522814ea88837d9cf901ebcd2'', ''b64::JC5pZA==::46b'', ''no-history'', 60 %}'
+    name: Obter veículo
+    meta:
+      id: req_c15b63cb8b664d78a3f44e649fd09345
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999983
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/vehicles'
+    name: Criar veículo
+    meta:
+      id: req_db55fc2522814ea88837d9cf901ebcd2
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999985
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "model": "Hatch",
+          "color": "Prata",
+          "capacity": 4,
+          "plate": "ABC1D23"
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+- name: Ofertas de carona
+  meta:
+    id: fld_1e730eef46254b01bc965d81c3444021
+    created: 1795000000000
+    modified: 1795000000000
+    sortKey: -1794999999997
+    description: ''
+  children:
+  - url: '{{ _.base_url }}/ride-offers'
+    name: Criar oferta C (para cancelar reserva)
+    meta:
+      id: req_0625adbe517648619cb66542d8504109
+      created: 1795000000000
+      modified: 1795930873860
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999974
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "vehicle": {
+            "model": "Hatch",
+            "color": "Prata",
+            "capacity": 4
+          },
+          "seatsCapacity": 3,
+          "origin": "CIDADE_NOVA",
+          "destination": "IFNMG",
+          "departureDateTime": "{{ _.ride_date }}T10:30:00",
+          "description": "Saída pelo portão principal",
+          "isRoundTrip": false,
+          "returnDateTime": null
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-offers/{% response ''body'', ''req_a2e963544e0046b191579df3ea2cbc6a'', ''b64::JC5pZA==::46b'', ''never'', 60 %}'
+    name: Oferta B aparece como CANCELLED
+    meta:
+      id: req_091f8214e2ad4c5195561250a3d73905
+      created: 1795000000000
+      modified: 1795931033300
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999957
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-offers'
+    name: Criar oferta A (CENTRO → SAO_PEDRO)
+    meta:
+      id: req_13d073a3d50046ea9a4a6bd8ebcf3659
+      created: 1795000000000
+      modified: 1795930863427
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999976
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "vehicle": {
+            "model": "Hatch",
+            "color": "Prata",
+            "capacity": 4
+          },
+          "seatsCapacity": 3,
+          "origin": "CENTRO",
+          "destination": "SAO_PEDRO",
+          "departureDateTime": "{{ _.ride_date }}T08:30:00",
+          "description": "Saída pelo portão principal",
+          "isRoundTrip": false,
+          "returnDateTime": null
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-offers'
+    name: Criar oferta com origem = destino
+    meta:
+      id: req_160fdd34d3704f5a9d5b7d757554e702
+      created: 1795000000000
+      modified: 1795930894921
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999970
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "vehicle": {
+            "model": "Hatch",
+            "color": "Prata",
+            "capacity": 4
+          },
+          "seatsCapacity": 3,
+          "origin": "CENTRO",
+          "destination": "CENTRO",
+          "departureDateTime": "{{ _.ride_date }}T14:30:00",
+          "description": "Saída pelo portão principal",
+          "isRoundTrip": false,
+          "returnDateTime": null
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-offers/my-offers'
+    name: Minhas ofertas sem status
+    meta:
+      id: req_2241e7c78e0f463a9bb1de01a52fc796
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999960
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-offers'
+    name: Criar oferta no passado
+    meta:
+      id: req_286a1837b1f64a3bbba98d5b68b470d6
+      created: 1795000000000
+      modified: 1795930898680
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999969
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "vehicle": {
+            "model": "Hatch",
+            "color": "Prata",
+            "capacity": 4
+          },
+          "seatsCapacity": 3,
+          "origin": "CENTRO",
+          "destination": "IFNMG",
+          "departureDateTime": "2020-01-01T08:30:00",
+          "description": "Saída pelo portão principal",
+          "isRoundTrip": false,
+          "returnDateTime": null
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-offers'
+    name: Criar oferta de ida e volta
+    meta:
+      id: req_4fd36abc616a4bd4b6c17baac77a1df1
+      created: 1795000000000
+      modified: 1795930890504
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999971
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "vehicle": {
+            "model": "Hatch",
+            "color": "Prata",
+            "capacity": 4
+          },
+          "seatsCapacity": 3,
+          "origin": "CENTRO",
+          "destination": "IFNMG",
+          "departureDateTime": "{{ _.ride_date }}T12:30:00",
+          "description": "Saída pelo portão principal",
+          "isRoundTrip": true,
+          "returnDateTime": "{{ _.ride_date }}T18:00:00"
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-offers'
+    name: Ida e volta sem returnDateTime
+    meta:
+      id: req_521dfdecf0b544838fa0e754093eecd1
+      created: 1795000000000
+      modified: 1795930907631
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999967
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "vehicle": {
+            "model": "Hatch",
+            "color": "Prata",
+            "capacity": 4
+          },
+          "seatsCapacity": 3,
+          "origin": "CENTRO",
+          "destination": "IFNMG",
+          "departureDateTime": "{{ _.ride_date }}T16:30:00",
+          "description": "Saída pelo portão principal",
+          "isRoundTrip": true,
+          "returnDateTime": null
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-offers?origin=INVALIDO'
+    name: Listar ofertas com enum inválido
+    meta:
+      id: req_5e25d2e5e69847b89eb25c30e1cc4740
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999963
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_d88a34a2dc97419cb8dee9c1e52e5d78'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-offers'
+    name: Criar oferta com 5 vagas
+    meta:
+      id: req_78510deff97e4f8281dc0639f04e2cdd
+      created: 1795000000000
+      modified: 1795930903223
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999968
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "vehicle": {
+            "model": "Hatch",
+            "color": "Prata",
+            "capacity": 4
+          },
+          "seatsCapacity": 5,
+          "origin": "CENTRO",
+          "destination": "IFNMG",
+          "departureDateTime": "{{ _.ride_date }}T15:30:00",
+          "description": "Saída pelo portão principal",
+          "isRoundTrip": false,
+          "returnDateTime": null
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-offers/my-offers?status=OPEN'
+    name: Minhas ofertas (OPEN)
+    meta:
+      id: req_87deace47a754b838a40ec23d0d82e6a
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999962
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-offers'
+    name: Criar oferta F (para reserva via solicitação)
+    meta:
+      id: req_94d3123add63438083f6909cfda678d6
+      created: 1795000000000
+      modified: 1795930883045
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999972
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "vehicle": {
+            "model": "Hatch",
+            "color": "Prata",
+            "capacity": 4
+          },
+          "seatsCapacity": 3,
+          "origin": "CENTRO",
+          "destination": "SAO_PEDRO",
+          "departureDateTime": "{{ _.ride_date }}T09:00:00",
+          "description": "Saída pelo portão principal",
+          "isRoundTrip": false,
+          "returnDateTime": null
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-offers'
+    name: Criar oferta B (para cancelar)
+    meta:
+      id: req_a2e963544e0046b191579df3ea2cbc6a
+      created: 1795000000000
+      modified: 1795930869417
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999975
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "vehicle": {
+            "model": "Hatch",
+            "color": "Prata",
+            "capacity": 4
+          },
+          "seatsCapacity": 3,
+          "origin": "PLANALTO",
+          "destination": "IFNMG",
+          "departureDateTime": "{{ _.ride_date }}T09:30:00",
+          "description": "Saída pelo portão principal",
+          "isRoundTrip": false,
+          "returnDateTime": null
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-offers'
+    name: Criar oferta D (para rejeitar reserva)
+    meta:
+      id: req_aaf320cd21be4540af0acf9e312e9962
+      created: 1795000000000
+      modified: 1795930878353
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999973
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "vehicle": {
+            "model": "Hatch",
+            "color": "Prata",
+            "capacity": 4
+          },
+          "seatsCapacity": 3,
+          "origin": "SAO_FRANCISCO",
+          "destination": "IFNMG",
+          "departureDateTime": "{{ _.ride_date }}T11:30:00",
+          "description": "Saída pelo portão principal",
+          "isRoundTrip": false,
+          "returnDateTime": null
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-offers/{% response ''body'', ''req_13d073a3d50046ea9a4a6bd8ebcf3659'', ''b64::JC5pZA==::46b'', ''no-history'', 60 %}'
+    name: Obter oferta A
+    meta:
+      id: req_bcae12df21fd422597022b6922d385be
+      created: 1795000000000
+      modified: 1795930928432
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999966
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-offers'
+    name: Listar ofertas sem filtros
+    meta:
+      id: req_c324a30918eb485f80bdf5020f6b4983
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999964
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_d88a34a2dc97419cb8dee9c1e52e5d78'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-offers/{% response ''body'', ''req_a2e963544e0046b191579df3ea2cbc6a'', ''b64::JC5pZA==::46b'', ''no-history'', 60 %}/cancel'
+    name: Cancelar oferta B
+    meta:
+      id: req_d8a10ce9e7be4db992bda8ab0e41bbcf
+      created: 1795000000000
+      modified: 1795931010767
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999958
+    method: PATCH
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-offers/{% response ''body'', ''req_13d073a3d50046ea9a4a6bd8ebcf3659'', ''b64::JC5pZA==::46b'', ''no-history'', 60 %}'
+    name: Atualizar oferta A
+    meta:
+      id: req_e3dd109c21d548c1a50b856b1a6c077c
+      created: 1795000000000
+      modified: 1795930990472
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999959
+    method: PUT
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "vehicle": {
+            "model": "Hatch",
+            "color": "Prata",
+            "capacity": 4
+          },
+          "seatsCapacity": 3,
+          "origin": "CENTRO",
+          "destination": "SAO_PEDRO",
+          "departureDateTime": "{{ _.ride_date }}T08:30:00",
+          "description": "Descrição atualizada",
+          "isRoundTrip": false,
+          "returnDateTime": null
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-offers?origin=CENTRO&destination=SAO_PEDRO&date={{ _.ride_date }}&period=MORNING'
+    name: Listar ofertas com filtros (passageiro)
+    meta:
+      id: req_f1c39df409ac4512975f4e89be1f655f
+      created: 1795000000000
+      modified: 1795930973033
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999965
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_d88a34a2dc97419cb8dee9c1e52e5d78'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-offers/my-offers?status=CLOSED'
+    name: Minhas ofertas (CLOSED)
+    meta:
+      id: req_fbc81dedb6994187a6630aeb58fc27fa
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999961
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-offers'
+    name: Criar oferta além de 7 dias
+    meta:
+      id: req_752b12278c0a499dbbd0b5b575cde6b2
+      created: 1795000000000
+      modified: 1795930903223
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999968.5
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "vehicle": {
+            "model": "Hatch",
+            "color": "Prata",
+            "capacity": 4
+          },
+          "seatsCapacity": 3,
+          "origin": "CENTRO",
+          "destination": "IFNMG",
+          "departureDateTime": "2099-01-01T08:30:00",
+          "description": "Saída pelo portão principal",
+          "isRoundTrip": false,
+          "returnDateTime": null
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+- name: Dashboard
+  meta:
+    id: fld_7853650d1ce442778e4a19b8b1a21a1a
+    created: 1795000000000
+    modified: 1795000000000
+    sortKey: -1794999999993
+    description: ''
+  children:
+  - url: '{{ _.base_url }}/dashboard?endDate=2026-11-30'
+    name: Dashboard somente com endDate
+    meta:
+      id: req_3214268981534b7693e5b560d33bff49
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999906
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_a1f3106ac5ae44ce9670e1ad7c92bab6'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/dashboard?startDate=abc'
+    name: Dashboard com data inválida
+    meta:
+      id: req_3fc301cfc3f442aa810fcb8f02fe5934
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999904
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_a1f3106ac5ae44ce9670e1ad7c92bab6'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/dashboard?startDate=2026-11-01'
+    name: Dashboard somente com startDate
+    meta:
+      id: req_61f8666e59d94824aeb2ce4219490327
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999907
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_a1f3106ac5ae44ce9670e1ad7c92bab6'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/dashboard?startDate=2026-11-30&endDate=2026-11-01'
+    name: Dashboard com início após fim
+    meta:
+      id: req_6b8a194d888b4c2eabd4631f3433af49
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999905
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_a1f3106ac5ae44ce9670e1ad7c92bab6'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/dashboard?startDate=2026-11-01&endDate=2026-11-30'
+    name: Dashboard com período
+    meta:
+      id: req_84104bedfcfb4c4fa563ebc18be971e8
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999908
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_a1f3106ac5ae44ce9670e1ad7c92bab6'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/dashboard'
+    name: Dashboard com usuário comum (403)
+    meta:
+      id: req_95e5803460e248c69b757ace045e2942
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999903
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/dashboard'
+    name: Dashboard sem filtros (admin)
+    meta:
+      id: req_a6081358e75348cba3bf5eaeb74adf3a
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999909
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_a1f3106ac5ae44ce9670e1ad7c92bab6'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+- name: Usuários
+  meta:
+    id: fld_7ecf10e43b9c4170bc9575c5333dfd5b
+    created: 1795000000000
+    modified: 1795000000000
+    sortKey: -1794999999999
+    description: ''
+  children:
+  - url: '{{ _.base_url }}/users/{% response ''body'', ''req_d88a34a2dc97419cb8dee9c1e52e5d78'', ''b64::JC51c2VyLmlk::46b'', ''no-history'', 60 %}'
+    name: Obter perfil de outro usuário (passageiro)
+    meta:
+      id: req_171ac5c2acb84f2599cf57e64b66900b
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999990
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/users/me'
+    name: Atualizar perfil com telefone inválido
+    meta:
+      id: req_53b68adc426a4038b889d63fa67a9469
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999987
+    method: PUT
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "name": "Passageiro Teste IFast",
+          "phoneNumber": "123"
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_d88a34a2dc97419cb8dee9c1e52e5d78'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/users/me'
+    name: Atualizar perfil com endereço IFNMG (inválido)
+    meta:
+      id: req_8482307215c04f92aaa4932d6ab3a5cb
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999988
+    method: PUT
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "name": "Passageiro Teste IFast",
+          "address": "IFNMG"
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_d88a34a2dc97419cb8dee9c1e52e5d78'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/users/me'
+    name: Atualizar perfil com nome curto
+    meta:
+      id: req_84ae74af34be4124bf4df8bf59c694ec
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999986
+    method: PUT
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "name": "Curto"
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_d88a34a2dc97419cb8dee9c1e52e5d78'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/users/me'
+    name: Obter meu perfil
+    meta:
+      id: req_c3f43f8420d84a0ba7eec1f0868c10af
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999991
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/users/me'
+    name: Atualizar meu perfil (passageiro)
+    meta:
+      id: req_d682953c96524a8a9a683388530b74ce
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999989
+    method: PUT
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "name": "Passageiro Teste IFast",
+          "address": "CENTRO",
+          "phoneNumber": "(38) 99999-9999"
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_d88a34a2dc97419cb8dee9c1e52e5d78'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+- name: Segurança
+  meta:
+    id: fld_b4126286b2524638bb4d7678b51e5f0d
+    created: 1795000000000
+    modified: 1795000000000
+    sortKey: -1794999999992
+    description: ''
+  children:
+  - url: '{{ _.base_url }}/rota-que-nao-existe'
+    name: Rota inexistente (404)
+    meta:
+      id: req_12b62054ab5f4cbf92dc34b3692a6784
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999894
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/vehicles'
+    name: GET /vehicles sem token (401)
+    meta:
+      id: req_296845c4bca24ac6929a28e9365fbc31
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999901
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-offers'
+    name: GET /ride-offers sem token (401)
+    meta:
+      id: req_2f0a711d273842c9bb4b15b9e3d745a1
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999900
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-requests'
+    name: GET /ride-requests sem token (401)
+    meta:
+      id: req_3e78174b689b468aa83a27ffbc3af962
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999899
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/notifications'
+    name: GET /notifications sem token (401)
+    meta:
+      id: req_63ac36e17ac64165b734d3386d908029
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999897
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/dashboard'
+    name: GET /dashboard sem token (401)
+    meta:
+      id: req_81c7cb09d74246cdb3d4e2e3630d9568
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999896
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/users/me'
+    name: GET /users/me com token inválido (401)
+    meta:
+      id: req_a96d9dd8efc9406ead444033ad834efc
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999895
+    method: GET
+    authentication:
+      type: bearer
+      token: token.invalido.xyz
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/users/me'
+    name: GET /users/me sem token (401)
+    meta:
+      id: req_b8d14600d87248db8b491e942c8b970e
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999902
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/bookings/my-bookings?status=OPEN'
+    name: GET /bookings/my-bookings sem token (401)
+    meta:
+      id: req_e392090a08554671aae92dd656da1d09
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999898
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+- name: Reservas
+  meta:
+    id: fld_c469704f44434783b9318771edad2203
+    created: 1795000000000
+    modified: 1795000000000
+    sortKey: -1794999999995
+    description: ''
+  children:
+  - url: '{{ _.base_url }}/ride-offers/{% response ''body'', ''req_aaf320cd21be4540af0acf9e312e9962'', ''b64::JC5pZA==::46b'', ''no-history'', 60 %}/bookings?status=REJECTED'
+    name: Lista reservas REJECTED da oferta D
+    meta:
+      id: req_1457620e7f0c483caa5567618b889a52
+      created: 1795000000000
+      modified: 1795931592584
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999926
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/bookings/{% response ''body'', ''req_6cf51381868d4767812186a607948fa7'', ''b64::JC5pZA==::46b'', ''no-history'', 60 %}/accept'
+    name: Motorista aceita reserva
+    meta:
+      id: req_3541760a182d4bbb894ebd5a52ee2272
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999937
+    method: PATCH
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-requests/{% response ''body'', ''req_1b1fc9a9636241bf9b5b16ea387dbc05'', ''b64::JC5pZA==::46b'', ''no-history'', 60 %}/bookings'
+    name: Motorista reserva oferta F para a solicitação
+    meta:
+      id: req_3bc3e52f686942d3b2109a4cd6175f37
+      created: 1795000000000
+      modified: 1795931660851
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999925
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "rideOfferId": {% response 'body', 'req_94d3123add63438083f6909cfda678d6', 'b64::JC5pZA==::46b', 'no-history', 60 %}
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-requests/{% response ''body'', ''req_1b1fc9a9636241bf9b5b16ea387dbc05'', ''b64::JC5pZA==::46b'', ''no-history'', 60 %}/bookings'
+    name: Lista reservas da solicitação
+    meta:
+      id: req_44c5ddaf4baa44cb86bceb577ccb9403
+      created: 1795000000000
+      modified: 1795931672847
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999923
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_d88a34a2dc97419cb8dee9c1e52e5d78'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-offers/{% response ''body'', ''req_aaf320cd21be4540af0acf9e312e9962'', ''b64::JC5pZA==::46b'', ''no-history'', 60 %}/bookings'
+    name: Passageiro reserva vaga na oferta D
+    meta:
+      id: req_4cfdceffdf5d4dbb892a3c09c1818fa7
+      created: 1795000000000
+      modified: 1795931554971
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999928
+    method: POST
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_d88a34a2dc97419cb8dee9c1e52e5d78'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/bookings/{% response ''body'', ''req_f9de8db8da614256bb7ad749c9df4854'', ''b64::JC5pZA==::46b'', ''no-history'', 60 %}/cancel'
+    name: Cancelar reserva já cancelada (409)
+    meta:
+      id: req_65a9aaab828044c1ab958544e2d0bbc0
+      created: 1795000000000
+      modified: 1795931536547
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999929
+    method: PATCH
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_d88a34a2dc97419cb8dee9c1e52e5d78'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/bookings/my-bookings?status=CLOSED'
+    name: Minhas reservas (CLOSED)
+    meta:
+      id: req_6cc6dc39298d446394dda7f6969329b5
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999934
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_d88a34a2dc97419cb8dee9c1e52e5d78'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-offers/{% response ''body'', ''req_13d073a3d50046ea9a4a6bd8ebcf3659'', ''b64::JC5pZA==::46b'', ''no-history'', 60 %}/bookings'
+    name: Passageiro reserva vaga na oferta A
+    meta:
+      id: req_6cf51381868d4767812186a607948fa7
+      created: 1795000000000
+      modified: 1795931307893
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999942
+    method: POST
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_d88a34a2dc97419cb8dee9c1e52e5d78'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-offers/{% response ''body'', ''req_13d073a3d50046ea9a4a6bd8ebcf3659'', ''b64::JC5pZA==::46b'', ''no-history'', 60 %}/complete'
+    name: Concluir oferta antes do horário de saída (422)
+    meta:
+      id: req_70c012586d26471fb6853ccf4841869a
+      created: 1795000000000
+      modified: 1795931676724
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999922
+    method: PATCH
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-offers/{% response ''body'', ''req_13d073a3d50046ea9a4a6bd8ebcf3659'', ''b64::JC5pZA==::46b'', ''no-history'', 60 %}/bookings'
+    name: Motorista lista reservas da oferta A
+    meta:
+      id: req_884657a81b154009a369edf0b2a545d0
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999940
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-offers/{% response ''body'', ''req_13d073a3d50046ea9a4a6bd8ebcf3659'', ''b64::JC5pZA==::46b'', ''no-history'', 60 %}/bookings'
+    name: Reserva duplicada na oferta A
+    meta:
+      id: req_946b4e73f6c04975ad9917f6a66242a2
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999941
+    method: POST
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_d88a34a2dc97419cb8dee9c1e52e5d78'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/bookings/{% response ''body'', ''req_f9de8db8da614256bb7ad749c9df4854'', ''b64::JC5pZA==::46b'', ''no-history'', 60 %}/cancel'
+    name: Motorista tenta cancelar reserva do passageiro (403)
+    meta:
+      id: req_ad1923a77bbd40d7ba4928b26514314f
+      created: 1795000000000
+      modified: 1795931448888
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999931
+    method: PATCH
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-offers/{% response ''body'', ''req_13d073a3d50046ea9a4a6bd8ebcf3659'', ''b64::JC5pZA==::46b'', ''no-history'', 60 %}/bookings?status=XYZ'
+    name: Listar reservas com status inválido
+    meta:
+      id: req_b3dbfc20de92495ba58e20bb74a00774
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999938
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-requests/{% response ''body'', ''req_1b1fc9a9636241bf9b5b16ea387dbc05'', ''b64::JC5pZA==::46b'', ''no-history'', 60 %}/bookings'
+    name: Reserva em solicitação sem rideOfferId
+    meta:
+      id: req_c0b97fc5ac374ac7bfd956f5364fbb2e
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999924
+    method: POST
+    body:
+      mimeType: application/json
+      text: '{}'
+    headers:
+    - name: Content-Type
+      value: application/json
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-offers/{% response ''body'', ''req_13d073a3d50046ea9a4a6bd8ebcf3659'', ''b64::JC5pZA==::46b'', ''no-history'', 60 %}/bookings?status=PENDING'
+    name: Motorista lista reservas PENDING da oferta A
+    meta:
+      id: req_c6527b6b858a4759b32e70243b15b113
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999939
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/bookings/my-bookings?status=XYZ'
+    name: Minhas reservas com status inválido
+    meta:
+      id: req_c8c81ba13cad42f99e198d4238ef7ae1
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999933
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_d88a34a2dc97419cb8dee9c1e52e5d78'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/bookings/{% response ''body'', ''req_f9de8db8da614256bb7ad749c9df4854'', ''b64::JC5pZA==::46b'', ''no-history'', 60 %}/cancel'
+    name: Passageiro cancela a própria reserva
+    meta:
+      id: req_e5b6560f30114d0a82fef964f42e98d5
+      created: 1795000000000
+      modified: 1795931477971
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999930
+    method: PATCH
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_d88a34a2dc97419cb8dee9c1e52e5d78'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/bookings/my-bookings?status=OPEN'
+    name: Minhas reservas (OPEN)
+    meta:
+      id: req_e807db6050734c0c932f51584afc4ffa
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999935
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_d88a34a2dc97419cb8dee9c1e52e5d78'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/bookings/{% response ''body'', ''req_4cfdceffdf5d4dbb892a3c09c1818fa7'', ''b64::JC5pZA==::46b'', ''no-history'', 60 %}/reject'
+    name: Motorista rejeita reserva
+    meta:
+      id: req_e82bd8e95b4a428a88dc4c3457bb5378
+      created: 1795000000000
+      modified: 1795931575903
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999927
+    method: PATCH
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-offers/{% response ''body'', ''req_13d073a3d50046ea9a4a6bd8ebcf3659'', ''b64::JC5pZA==::46b'', ''no-history'', 60 %}'
+    name: Oferta A tem 1 vaga ocupada após aceite
+    meta:
+      id: req_f309f7229be84b6fa9271af15221a299
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999936
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-offers/{% response ''body'', ''req_0625adbe517648619cb66542d8504109'', ''b64::JC5pZA==::46b'', ''no-history'', 60 %}/bookings'
+    name: Passageiro reserva vaga na oferta C
+    meta:
+      id: req_f9de8db8da614256bb7ad749c9df4854
+      created: 1795000000000
+      modified: 1795931322795
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999932
+    method: POST
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_d88a34a2dc97419cb8dee9c1e52e5d78'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/bookings/{% response ''body'', ''req_3bc3e52f686942d3b2109a4cd6175f37'', ''b64::JC5pZA==::46b'', ''no-history'', 60 %}/accept'
+    name: Motorista tenta aceitar reserva que ele mesmo iniciou (403)
+    meta:
+      id: req_0bca4fd636174790828e3b011a374ec1
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999923.3
+    method: PATCH
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/bookings/{% response ''body'', ''req_3bc3e52f686942d3b2109a4cd6175f37'', ''b64::JC5pZA==::46b'', ''no-history'', 60 %}/accept'
+    name: Passageiro aceita a oferta do motorista
+    meta:
+      id: req_66b4de942ddd42d4bb7d0896b03192d8
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999923.2
+    method: PATCH
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_d88a34a2dc97419cb8dee9c1e52e5d78'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-requests/{% response ''body'', ''req_1b1fc9a9636241bf9b5b16ea387dbc05'', ''b64::JC5pZA==::46b'', ''no-history'', 60 %}'
+    name: Solicitação aparece como ACCEPTED
+    meta:
+      id: req_74be2d6b1da343db8b780cfa46a698f7
+      created: 1795000000000
+      modified: 1795931672847
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999923.1
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_d88a34a2dc97419cb8dee9c1e52e5d78'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+- name: Autenticação
+  meta:
+    id: fld_e1fa344b2f88499a8001b1d398e2d480
+    created: 1795000000000
+    modified: 1795000000000
+    sortKey: -1795000000000
+    description: ''
+  children:
+  - url: '{{ _.base_url }}/login/google'
+    name: Login Google com idToken inválido
+    meta:
+      id: req_0d26f0681ffb461ba0ffd291dcfe4fd9
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999992
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "idToken": "token-invalido"
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/login'
+    name: Login motorista
+    meta:
+      id: req_27bd129b95a34d10885f769dd7b27d52
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999996
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "email": "{{ _.driver_email }}",
+          "password": "{{ _.driver_password }}"
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/register'
+    name: Cadastro inválido (nome curto, domínio errado, senha curta)
+    meta:
+      id: req_574f734bebfe46fca1b3138974069985
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999997
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "name": "Curto",
+          "email": "aluno@gmail.com",
+          "password": "123"
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/login'
+    name: Login com senha errada
+    meta:
+      id: req_63240aa42ae54b03bf69bebab83c80a6
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999993
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "email": "{{ _.driver_email }}",
+          "password": "senha-errada-999"
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/register'
+    name: Cadastrar passageiro (200, ou 409/422 se já existir)
+    meta:
+      id: req_975e7dee128543ffa289a1d5b0dfe2d9
+      created: 1795000000000
+      modified: 1795930472858
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999998
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "name": "Passageiro de Teste",
+          "email": "{{ _.passenger_email }}",
+          "password": "{{ _.passenger_password }}"
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/login'
+    name: Login admin (configure admin_email/admin_password no ambiente)
+    meta:
+      id: req_a1f3106ac5ae44ce9670e1ad7c92bab6
+      created: 1795000000000
+      modified: 1795930208322
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999994
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "email": "{{ _.admin_email }}",
+          "password": "{{ _.admin_password }}"
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/login'
+    name: Login passageiro
+    meta:
+      id: req_d88a34a2dc97419cb8dee9c1e52e5d78
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999995
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "email": "{{ _.passenger_email }}",
+          "password": "{{ _.passenger_password }}"
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/register'
+    name: Cadastrar motorista (200, ou 409/422 se já existir)
+    meta:
+      id: req_dccb857db418496f91d4a0dc527978c1
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999999
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "name": "Motorista de Teste",
+          "email": "{{ _.driver_email }}",
+          "password": "{{ _.driver_password }}"
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+- name: Notificações
+  meta:
+    id: fld_e8aed3d93f0f4b11bad1ab46623331af
+    created: 1795000000000
+    modified: 1795000000000
+    sortKey: -1794999999994
+    description: ''
+  children:
+  - url: '{{ _.base_url }}/notifications'
+    name: Listar notificações do motorista
+    meta:
+      id: req_4d2a59c7db5b4aceae4fad753d5ecdc8
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999918
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/notifications?page=0&size=1'
+    name: Listar notificações com page/size
+    meta:
+      id: req_67484b2e173a4b88a0e614330c8eb887
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999917
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/notifications/unread-count'
+    name: Contagem de não lidas
+    meta:
+      id: req_704d546507ee4583a4cc77a94f6c348d
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999914
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/notifications/{% response ''body'', ''req_4d2a59c7db5b4aceae4fad753d5ecdc8'', ''b64::JC5jb250ZW50WzBdLmlk::46b'', ''always'', 60 %}'
+    name: Passageiro tenta excluir notificação do motorista
+    meta:
+      id: req_71b66a7b7a284f6e86f9ce9720b6528f
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999911
+    method: DELETE
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_d88a34a2dc97419cb8dee9c1e52e5d78'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/notifications?size=0'
+    name: Listar notificações com size=0
+    meta:
+      id: req_adee18d54f164b42be100c126022f73e
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999915
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/notifications?size=100'
+    name: Listar notificações com size=100
+    meta:
+      id: req_cd43f59c8fcc437fa85efe427a4f7ad2
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999916
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/notifications/{% response ''body'', ''req_4d2a59c7db5b4aceae4fad753d5ecdc8'', ''b64::JC5jb250ZW50WzBdLmlk::46b'', ''always'', 60 %}'
+    name: Excluir notificação
+    meta:
+      id: req_e491ee87df5c423ca5c585100cfcd7da
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999910
+    method: DELETE
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/notifications/{% response ''body'', ''req_4d2a59c7db5b4aceae4fad753d5ecdc8'', ''b64::JC5jb250ZW50WzBdLmlk::46b'', ''always'', 60 %}/read'
+    name: Passageiro tenta marcar notificação do motorista
+    meta:
+      id: req_f464c374e9a945b09b377d15c44f30ba
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999913
+    method: PATCH
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_d88a34a2dc97419cb8dee9c1e52e5d78'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/notifications/{% response ''body'', ''req_4d2a59c7db5b4aceae4fad753d5ecdc8'', ''b64::JC5jb250ZW50WzBdLmlk::46b'', ''always'', 60 %}/read'
+    name: Marcar notificação como lida
+    meta:
+      id: req_f672ab4906bc4bf8b3b9fcc4c371cf8c
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999912
+    method: PATCH
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+- name: Solicitações de carona
+  meta:
+    id: fld_fd0f8776878d402fa6d7929cdb0e66da
+    created: 1795000000000
+    modified: 1795000000000
+    sortKey: -1794999999996
+    description: ''
+  children:
+  - url: '{{ _.base_url }}/ride-requests'
+    name: Criar solicitação além de 7 dias
+    meta:
+      id: req_072da7e306964fc68ccea749e73e765d
+      created: 1795000000000
+      modified: 1795931090532
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999952
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "origin": "CENTRO",
+          "destination": "IFNMG",
+          "desiredDepartureStart": "2099-01-01T08:00:00",
+          "desiredDepartureEnd": "2099-01-01T09:00:00"
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_d88a34a2dc97419cb8dee9c1e52e5d78'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-requests'
+    name: Criar solicitação (para cancelar)
+    meta:
+      id: req_0f7e0f6fc7ad46079321bd474902f671
+      created: 1795000000000
+      modified: 1795931071152
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999955
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "origin": "PLANALTO",
+          "destination": "IFNMG",
+          "desiredDepartureStart": "{{ _.ride_date }}T17:00:00",
+          "desiredDepartureEnd": "{{ _.ride_date }}T18:00:00"
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_d88a34a2dc97419cb8dee9c1e52e5d78'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-requests'
+    name: Criar solicitação com origem = destino
+    meta:
+      id: req_1819a49e3d4249f48ceaad2a7a6f1a42
+      created: 1795000000000
+      modified: 1795931077555
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999954
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "origin": "CENTRO",
+          "destination": "CENTRO",
+          "desiredDepartureStart": "{{ _.ride_date }}T08:00:00",
+          "desiredDepartureEnd": "{{ _.ride_date }}T09:00:00"
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_d88a34a2dc97419cb8dee9c1e52e5d78'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-requests'
+    name: Criar solicitação (CENTRO → SAO_PEDRO)
+    meta:
+      id: req_1b1fc9a9636241bf9b5b16ea387dbc05
+      created: 1795000000000
+      modified: 1795931065006
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999956
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "origin": "CENTRO",
+          "destination": "SAO_PEDRO",
+          "desiredDepartureStart": "{{ _.ride_date }}T08:00:00",
+          "desiredDepartureEnd": "{{ _.ride_date }}T09:00:00"
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_d88a34a2dc97419cb8dee9c1e52e5d78'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-requests/{% response ''body'', ''req_1b1fc9a9636241bf9b5b16ea387dbc05'', ''b64::JC5pZA==::46b'', ''no-history'', 60 %}'
+    name: Atualizar solicitação
+    meta:
+      id: req_226fae09928846459a3718a9071b960d
+      created: 1795000000000
+      modified: 1795931143056
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999945
+    method: PUT
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "origin": "CENTRO",
+          "destination": "SAO_PEDRO",
+          "desiredDepartureStart": "{{ _.ride_date }}T08:00:00",
+          "desiredDepartureEnd": "{{ _.ride_date }}T09:30:00"
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_d88a34a2dc97419cb8dee9c1e52e5d78'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-requests/{% response ''body'', ''req_0f7e0f6fc7ad46079321bd474902f671'', ''b64::JC5pZA==::46b'', ''no-history'', 60 %}/cancel'
+    name: Cancelar solicitação
+    meta:
+      id: req_3dea63adabd94b718f8a8a6b6ffd1446
+      created: 1795000000000
+      modified: 1795931213476
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999944
+    method: PATCH
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_d88a34a2dc97419cb8dee9c1e52e5d78'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-requests/{% response ''body'', ''req_1b1fc9a9636241bf9b5b16ea387dbc05'', ''b64::JC5pZA==::46b'', ''no-history'', 60 %}/matching-offers'
+    name: Ofertas compatíveis com a solicitação
+    meta:
+      id: req_44b8d215ba8d45649870b59dd3704fa8
+      created: 1795000000000
+      modified: 1795931130889
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999946
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_d88a34a2dc97419cb8dee9c1e52e5d78'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-requests/my-requests?status=OPEN'
+    name: Minhas solicitações (OPEN)
+    meta:
+      id: req_627b35b672ea468ca4551edd58aec899
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999948
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_d88a34a2dc97419cb8dee9c1e52e5d78'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-requests'
+    name: Criar solicitação com fim antes do início
+    meta:
+      id: req_78b36f3876c949c48337bc4fd92a686c
+      created: 1795000000000
+      modified: 1795931083917
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999953
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "origin": "CENTRO",
+          "destination": "IFNMG",
+          "desiredDepartureStart": "{{ _.ride_date }}T10:00:00",
+          "desiredDepartureEnd": "{{ _.ride_date }}T09:00:00"
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_d88a34a2dc97419cb8dee9c1e52e5d78'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-requests'
+    name: Criar solicitação sem campos
+    meta:
+      id: req_ace95d4bac164d9d93ba8780b3790fa1
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999951
+    method: POST
+    body:
+      mimeType: application/json
+      text: '{}'
+    headers:
+    - name: Content-Type
+      value: application/json
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_d88a34a2dc97419cb8dee9c1e52e5d78'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-requests/{% response ''body'', ''req_0f7e0f6fc7ad46079321bd474902f671'', ''b64::JC5pZA==::46b'', ''never'', 60 %}'
+    name: Solicitação cancelada aparece como CANCELLED
+    meta:
+      id: req_ae378c1a60a6461a958a625bb75216d3
+      created: 1795000000000
+      modified: 1795931236925
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999943
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_d88a34a2dc97419cb8dee9c1e52e5d78'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-requests/my-requests?status=CLOSED'
+    name: Minhas solicitações (CLOSED)
+    meta:
+      id: req_b76f430dd064409794ebd517141eec1e
+      created: 1795000000000
+      modified: 1795000000000
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999947
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_d88a34a2dc97419cb8dee9c1e52e5d78'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-requests/{% response ''body'', ''req_1b1fc9a9636241bf9b5b16ea387dbc05'', ''b64::JC5pZA==::46b'', ''no-history'', 60 %}'
+    name: Obter solicitação
+    meta:
+      id: req_d3bbd74cbe464f219a8cafe32bb2583a
+      created: 1795000000000
+      modified: 1795931119864
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999950
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_d88a34a2dc97419cb8dee9c1e52e5d78'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: '{{ _.base_url }}/ride-requests?origin=CENTRO&destination=SAO_PEDRO&date={{ _.ride_date }}&period=MORNING'
+    name: Listar solicitações com filtros (motorista)
+    meta:
+      id: req_d5d134c9774942a98e1c1456284ef0c5
+      created: 1795000000000
+      modified: 1795931173263
+      isPrivate: false
+      description: ''
+      sortKey: -1794999999949
+    method: GET
+    authentication:
+      type: bearer
+      token: '{% response ''body'', ''req_27bd129b95a34d10885f769dd7b27d52'', ''b64::JC50b2tlbg==::46b'', ''no-history'', 60 %}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_3b65c12cbebf37d3b343b040cb5c6692306904c9
+    created: 1795929686506
+    modified: 1795931710528
+  cookies: []
+environments:
+  name: Base Environment
+  meta:
+    id: env_f444007241fe4e3fb74bcb42aba1d167
+    created: 1795000000000
+    modified: 1795930621770
+    isPrivate: false
+  data:
+    base_url: http://localhost:8080
+    ride_date: '2026-11-30'
+    driver_email: motorista.teste@ifnmg.edu.br
+    driver_password: senha123
+    passenger_email: passageiro.teste@ifnmg.edu.br
+    passenger_password: senha123
+    admin_email: admin@ifnmg.edu.br
+    admin_password: senha123
+testSuites:
+- name: 06 - Reservas
+  meta:
+    id: uts_10eac235a47748509545d81e8b3ae39a
+    created: 1795000000000
+    modified: 1795000000000
+    sortKey: 1795000000005
+  tests:
+  - name: Minhas reservas (OPEN)
+    meta:
+      id: ut_2a515a28cb7948d68c1d49c13904d3f7
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000065
+    requestId: req_e807db6050734c0c932f51584afc4ffa
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(200);
+      const body = JSON.parse(response.data);
+      expect(body).to.be.an('array').that.is.not.empty;
+      expect(body[0]).to.have.property('rideOffer');
+  - name: Oferta A tem 1 vaga ocupada após aceite
+    meta:
+      id: ut_3c7e9d150e5044058ff863968afcaefa
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000064
+    requestId: req_f309f7229be84b6fa9271af15221a299
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(200);
+      const body = JSON.parse(response.data);
+      expect(body.seatsTaken).to.equal(1);
+  - name: Passageiro reserva vaga na oferta C
+    meta:
+      id: ut_4830371faafb4303b2052925697f7f62
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000068
+    requestId: req_f9de8db8da614256bb7ad749c9df4854
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(201);
+      const body = JSON.parse(response.data);
+      expect(body).to.have.property('id');
+  - name: Listar reservas com status inválido
+    meta:
+      id: ut_4e2127ff76434d369ee1d38c5de8f1a0
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000062
+    requestId: req_b3dbfc20de92495ba58e20bb74a00774
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.be.oneOf([400, 422]);
+  - name: Lista reservas REJECTED da oferta D
+    meta:
+      id: ut_57e67108d0e14929a28da7b9efbbce83
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000074
+    requestId: req_1457620e7f0c483caa5567618b889a52
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(200);
+      const body = JSON.parse(response.data);
+      expect(body).to.be.an('array').that.is.not.empty;
+      body.forEach(b => expect(b.status).to.equal('REJECTED'));
+  - name: Motorista aceita reserva
+    meta:
+      id: ut_59fbd0e23d86497fb57d1afc7d0be5d3
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000063
+    requestId: req_3541760a182d4bbb894ebd5a52ee2272
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(204);
+  - name: Motorista tenta cancelar reserva do passageiro (403)
+    meta:
+      id: ut_6ac08deec17a4f278f3213db3c09def4
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000069
+    requestId: req_ad1923a77bbd40d7ba4928b26514314f
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(403);
+  - name: Passageiro reserva vaga na oferta A
+    meta:
+      id: ut_6b23a3fd5460454bb68a3ddd6b53113c
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000058
+    requestId: req_6cf51381868d4767812186a607948fa7
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(201);
+      const body = JSON.parse(response.data);
+      expect(body).to.have.property('id');
+  - name: Motorista reserva oferta F para a solicitação
+    meta:
+      id: ut_7e3c09d23d844a73b6ddafcaa2ffaebb
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000075
+    requestId: req_3bc3e52f686942d3b2109a4cd6175f37
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(201);
+      const body = JSON.parse(response.data);
+      expect(body).to.have.property('id');
+  - name: Reserva duplicada na oferta A
+    meta:
+      id: ut_8cbd34b469bc4d51978414243ce8cd16
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000059
+    requestId: req_946b4e73f6c04975ad9917f6a66242a2
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(409);
+  - name: Passageiro cancela a própria reserva
+    meta:
+      id: ut_95349cfe667349589b5a66a3226ec5bd
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000070
+    requestId: req_e5b6560f30114d0a82fef964f42e98d5
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(204);
+  - name: Motorista lista reservas da oferta A
+    meta:
+      id: ut_99375b010b3043088482a427a02c325c
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000060
+    requestId: req_884657a81b154009a369edf0b2a545d0
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(200);
+      const body = JSON.parse(response.data);
+      expect(body).to.be.an('array').that.is.not.empty;
+      expect(body[0]).to.have.property('passenger');
+      expect(body[0]).to.have.property('rideOffer');
+      expect(body[0].status).to.equal('PENDING');
+  - name: Motorista lista reservas PENDING da oferta A
+    meta:
+      id: ut_9b467c73ed12494e9d81ac76f41cfad3
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000061
+    requestId: req_c6527b6b858a4759b32e70243b15b113
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(200);
+      const body = JSON.parse(response.data);
+      body.forEach(b => expect(b.status).to.equal('PENDING'));
+  - name: Concluir oferta antes do horário de saída (422)
+    meta:
+      id: ut_9bf451c815c549109291843b3b2591e9
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000078
+    requestId: req_70c012586d26471fb6853ccf4841869a
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(422);
+  - name: Cancelar reserva já cancelada (409)
+    meta:
+      id: ut_a20b230cf78a437ca2acb14bea001b45
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000071
+    requestId: req_65a9aaab828044c1ab958544e2d0bbc0
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(409);
+  - name: Reserva em solicitação sem rideOfferId
+    meta:
+      id: ut_bb22634ecbe54e6aaa7bc12a59ece7e0
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000076
+    requestId: req_c0b97fc5ac374ac7bfd956f5364fbb2e
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.be.oneOf([400, 422]);
+  - name: Minhas reservas com status inválido
+    meta:
+      id: ut_cbebb1d4b3304ef5ad43fd04c1183331
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000067
+    requestId: req_c8c81ba13cad42f99e198d4238ef7ae1
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.be.oneOf([400, 422]);
+  - name: Passageiro reserva vaga na oferta D
+    meta:
+      id: ut_dd8b3c8814914abba17ce42c00177d68
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000072
+    requestId: req_4cfdceffdf5d4dbb892a3c09c1818fa7
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(201);
+      const body = JSON.parse(response.data);
+      expect(body).to.have.property('id');
+  - name: Motorista rejeita reserva
+    meta:
+      id: ut_e0ecdb2ac38343fd92e782433719cd03
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000073
+    requestId: req_e82bd8e95b4a428a88dc4c3457bb5378
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(204);
+  - name: Minhas reservas (CLOSED)
+    meta:
+      id: ut_e4c3ed034e4b47f980b4fa183c829582
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000066
+    requestId: req_6cc6dc39298d446394dda7f6969329b5
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(200);
+      const body = JSON.parse(response.data);
+      expect(body).to.be.an('array');
+  - name: Lista reservas da solicitação
+    meta:
+      id: ut_eceb3bb0a91145b5963faf659d8bc61b
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000077
+    requestId: req_44c5ddaf4baa44cb86bceb577ccb9403
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(200);
+      const body = JSON.parse(response.data);
+      expect(body).to.be.an('array');
+  - name: Motorista tenta aceitar reserva que ele mesmo iniciou (403)
+    meta:
+      id: ut_44aba9d5489446f0b8343a996ba41349
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000076.7
+    requestId: req_0bca4fd636174790828e3b011a374ec1
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(403);
+  - name: Passageiro aceita a oferta do motorista
+    meta:
+      id: ut_03a9625651c44f77be98878113d1b2df
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000076.8
+    requestId: req_66b4de942ddd42d4bb7d0896b03192d8
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(204);
+  - name: Solicitação aparece como ACCEPTED
+    meta:
+      id: ut_838d6756d2c2406a89f1a5c2b7cec7b5
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000076.9
+    requestId: req_74be2d6b1da343db8b780cfa46a698f7
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(200);
+      const body = JSON.parse(response.data);
+      expect(body.status).to.equal('ACCEPTED');
+- name: 05 - Solicitações de carona
+  meta:
+    id: uts_1db4a0ca107e42a1a94b51d18162971d
+    created: 1795000000000
+    modified: 1795000000000
+    sortKey: 1795000000004
+  tests:
+  - name: Minhas solicitações (OPEN)
+    meta:
+      id: ut_141ccf747c6d4af3ba286d2ab210b13e
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000052
+    requestId: req_627b35b672ea468ca4551edd58aec899
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(200);
+      const body = JSON.parse(response.data);
+      expect(body).to.be.an('array').that.is.not.empty;
+  - name: Obter solicitação
+    meta:
+      id: ut_207d32b5f00d44bbb7aaab933e6b82ee
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000050
+    requestId: req_d3bbd74cbe464f219a8cafe32bb2583a
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(200);
+      const body = JSON.parse(response.data);
+      expect(body).to.have.property('id');
+      expect(body).to.have.property('status');
+      expect(body).to.have.property('requester');
+      expect(body).to.have.property('origin');
+      expect(body).to.have.property('destination');
+      expect(body).to.have.property('desiredDepartureStart');
+      expect(body).to.have.property('desiredDepartureEnd');
+      expect(body.status).to.equal('PENDING');
+  - name: Criar solicitação com origem = destino
+    meta:
+      id: ut_27c15ce4cb464de589d9cb129e03d2bc
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000046
+    requestId: req_1819a49e3d4249f48ceaad2a7a6f1a42
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.be.oneOf([400, 422]);
+  - name: Ofertas compatíveis com a solicitação
+    meta:
+      id: ut_3a1c7e978fc24b0abb2680de3537b79d
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000054
+    requestId: req_44b8d215ba8d45649870b59dd3704fa8
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(200);
+      const body = JSON.parse(response.data);
+      expect(body).to.be.an('array');
+  - name: Listar solicitações com filtros (motorista)
+    meta:
+      id: ut_4371475a80584036a4b7751b7b2083b3
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000051
+    requestId: req_d5d134c9774942a98e1c1456284ef0c5
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(200);
+      const body = JSON.parse(response.data);
+      expect(body).to.be.an('array');
+      body.forEach(r => expect(r.status).to.equal('PENDING'));
+  - name: Criar solicitação (para cancelar)
+    meta:
+      id: ut_46b774e8946f424497f4173f861e136d
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000045
+    requestId: req_0f7e0f6fc7ad46079321bd474902f671
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(201);
+      const body = JSON.parse(response.data);
+      expect(body).to.have.property('id');
+  - name: Criar solicitação com fim antes do início
+    meta:
+      id: ut_7de53837992c4cf8938e96da9e231595
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000047
+    requestId: req_78b36f3876c949c48337bc4fd92a686c
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.be.oneOf([400, 422]);
+  - name: Solicitação cancelada aparece como CANCELLED
+    meta:
+      id: ut_826c2f63d33942db8301783cc3c52de4
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000057
+    requestId: req_ae378c1a60a6461a958a625bb75216d3
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(200);
+      const body = JSON.parse(response.data);
+      expect(body.status).to.equal('CANCELLED');
+  - name: Minhas solicitações (CLOSED)
+    meta:
+      id: ut_ca6942db170e446f835d4995d2e2f90d
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000053
+    requestId: req_b76f430dd064409794ebd517141eec1e
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(200);
+      const body = JSON.parse(response.data);
+      expect(body).to.be.an('array');
+  - name: Criar solicitação além de 7 dias
+    meta:
+      id: ut_d61c523b57ac4ce194c7ffe656cbd0c8
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000048
+    requestId: req_072da7e306964fc68ccea749e73e765d
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.be.oneOf([400, 422]);
+  - name: Cancelar solicitação
+    meta:
+      id: ut_e1b1ccaad07c438f862e5a3a3f1440f1
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000056
+    requestId: req_3dea63adabd94b718f8a8a6b6ffd1446
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(204);
+  - name: Criar solicitação (CENTRO → SAO_PEDRO)
+    meta:
+      id: ut_ea1d582b0e1f4993beff296c06263a59
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000044
+    requestId: req_1b1fc9a9636241bf9b5b16ea387dbc05
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(201);
+      const body = JSON.parse(response.data);
+      expect(body).to.have.property('id');
+  - name: Atualizar solicitação
+    meta:
+      id: ut_f3ef86d6656d420e8f5b82d0898c277e
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000055
+    requestId: req_226fae09928846459a3718a9071b960d
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(200);
+      const body = JSON.parse(response.data);
+      expect(body).to.have.property('id');
+  - name: Criar solicitação sem campos
+    meta:
+      id: ut_fd827a948b1644a782b4a5e0a54ff5b5
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000049
+    requestId: req_ace95d4bac164d9d93ba8780b3790fa1
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.be.oneOf([400, 422]);
+- name: 08 - Dashboard
+  meta:
+    id: uts_308b6cd3d0734939811ecf5dfbad1915
+    created: 1795000000000
+    modified: 1795000000000
+    sortKey: 1795000000007
+  tests:
+  - name: Dashboard sem filtros (admin)
+    meta:
+      id: ut_1d4ef862fa854ece8f14c67fc5ab0485
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000091
+    requestId: req_a6081358e75348cba3bf5eaeb74adf3a
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(200);
+      const body = JSON.parse(response.data);
+      expect(body).to.have.property('openRequests');
+      expect(body).to.have.property('openRides');
+      expect(body).to.have.property('registeredUsers');
+      expect(body).to.have.property('completedRides');
+      expect(body).to.have.property('cancelledRides');
+      expect(body).to.have.property('ridesByNeighboors');
+      expect(body).to.have.property('ridesByPeriod');
+      expect(body).to.have.property('ridesByWeekdays');
+      expect(body.openRequests).to.be.a('number');
+      expect(body.ridesByNeighboors).to.be.an('array');
+      expect(body.ridesByPeriod).to.be.an('array');
+      expect(body.ridesByWeekdays).to.be.an('array');
+  - name: Dashboard com usuário comum (403)
+    meta:
+      id: ut_416694449c4e4b7db7e848467dc2ca63
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000097
+    requestId: req_95e5803460e248c69b757ace045e2942
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(403);
+  - name: Dashboard com data inválida
+    meta:
+      id: ut_430ab87cfb8448e5b5c9b37d93dc5e38
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000096
+    requestId: req_3fc301cfc3f442aa810fcb8f02fe5934
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.be.oneOf([400, 422]);
+  - name: Dashboard somente com startDate
+    meta:
+      id: ut_8ff19a411f0f4e958ba63892014c8da8
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000093
+    requestId: req_61f8666e59d94824aeb2ce4219490327
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(200);
+      const body = JSON.parse(response.data);
+      expect(body).to.have.property('openRequests');
+      expect(body).to.have.property('openRides');
+      expect(body).to.have.property('registeredUsers');
+      expect(body).to.have.property('completedRides');
+      expect(body).to.have.property('cancelledRides');
+      expect(body).to.have.property('ridesByNeighboors');
+      expect(body).to.have.property('ridesByPeriod');
+      expect(body).to.have.property('ridesByWeekdays');
+      expect(body.openRequests).to.be.a('number');
+      expect(body.ridesByNeighboors).to.be.an('array');
+      expect(body.ridesByPeriod).to.be.an('array');
+      expect(body.ridesByWeekdays).to.be.an('array');
+  - name: Dashboard com início após fim
+    meta:
+      id: ut_92577e6c300749d68200fcf2fc257458
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000095
+    requestId: req_6b8a194d888b4c2eabd4631f3433af49
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.be.oneOf([400, 422]);
+  - name: Dashboard somente com endDate
+    meta:
+      id: ut_93bda664e81c45669c1a632a03194811
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000094
+    requestId: req_3214268981534b7693e5b560d33bff49
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(200);
+      const body = JSON.parse(response.data);
+      expect(body).to.have.property('openRequests');
+      expect(body).to.have.property('openRides');
+      expect(body).to.have.property('registeredUsers');
+      expect(body).to.have.property('completedRides');
+      expect(body).to.have.property('cancelledRides');
+      expect(body).to.have.property('ridesByNeighboors');
+      expect(body).to.have.property('ridesByPeriod');
+      expect(body).to.have.property('ridesByWeekdays');
+      expect(body.openRequests).to.be.a('number');
+      expect(body.ridesByNeighboors).to.be.an('array');
+      expect(body.ridesByPeriod).to.be.an('array');
+      expect(body.ridesByWeekdays).to.be.an('array');
+  - name: Dashboard com período
+    meta:
+      id: ut_d2194f0619a34adfaee0f29c236d1ac8
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000092
+    requestId: req_84104bedfcfb4c4fa563ebc18be971e8
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(200);
+      const body = JSON.parse(response.data);
+      expect(body).to.have.property('openRequests');
+      expect(body).to.have.property('openRides');
+      expect(body).to.have.property('registeredUsers');
+      expect(body).to.have.property('completedRides');
+      expect(body).to.have.property('cancelledRides');
+      expect(body).to.have.property('ridesByNeighboors');
+      expect(body).to.have.property('ridesByPeriod');
+      expect(body).to.have.property('ridesByWeekdays');
+      expect(body.openRequests).to.be.a('number');
+      expect(body.ridesByNeighboors).to.be.an('array');
+      expect(body.ridesByPeriod).to.be.an('array');
+      expect(body.ridesByWeekdays).to.be.an('array');
+- name: 01 - Autenticação
+  meta:
+    id: uts_3de228e239fa4292a4fdd8689e119d1e
+    created: 1795000000000
+    modified: 1795000000000
+    sortKey: 1795000000000
+  tests:
+  - name: Login Google com idToken inválido
+    meta:
+      id: ut_4ce505d955ae4f0f89c3700f3fbfad8d
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000008
+    requestId: req_0d26f0681ffb461ba0ffd291dcfe4fd9
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.be.oneOf([400, 401, 422]);
+  - name: Login passageiro
+    meta:
+      id: ut_84ef3ae0634d45a7b36811883f40adb5
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000005
+    requestId: req_d88a34a2dc97419cb8dee9c1e52e5d78
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(200);
+      const body = JSON.parse(response.data);
+      expect(body).to.have.property('token');
+      expect(body).to.have.property('user');
+      expect(body.user).to.have.property('id');
+  - name: Cadastrar passageiro (200, ou 409/422 se já existir)
+    meta:
+      id: ut_943c96e6bbc4465db67d77e976e8aea0
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000002
+    requestId: req_975e7dee128543ffa289a1d5b0dfe2d9
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.be.oneOf([200, 409, 422]);
+  - name: Cadastro inválido (nome curto, domínio errado, senha curta)
+    meta:
+      id: ut_a85949c65c764d508f46062ef5697ed9
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000003
+    requestId: req_574f734bebfe46fca1b3138974069985
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.be.oneOf([400, 422]);
+  - name: Login admin (configure admin_email/admin_password no ambiente)
+    meta:
+      id: ut_af9392a8f5554c5d9e26e0aaca8d04a7
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000006
+    requestId: req_a1f3106ac5ae44ce9670e1ad7c92bab6
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(200);
+      const body = JSON.parse(response.data);
+      expect(body).to.have.property('token');
+      expect(body).to.have.property('user');
+  - name: Login motorista
+    meta:
+      id: ut_affd466e5882408e98ecb870b5007a48
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000004
+    requestId: req_27bd129b95a34d10885f769dd7b27d52
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(200);
+      const body = JSON.parse(response.data);
+      expect(body).to.have.property('token');
+      expect(body).to.have.property('user');
+      expect(body.token).to.be.a('string').and.not.empty;
+      expect(body.user).to.have.property('id');
+      expect(body.user.email).to.contain('ifnmg.edu.br');
+  - name: Login com senha errada
+    meta:
+      id: ut_c69a29042b324fe08e268dd7ae68a2db
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000007
+    requestId: req_63240aa42ae54b03bf69bebab83c80a6
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(401);
+  - name: Cadastrar motorista (200, ou 409/422 se já existir)
+    meta:
+      id: ut_cbebf9e65ff647c9a5a2d58d78aa98fc
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000001
+    requestId: req_dccb857db418496f91d4a0dc527978c1
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.be.oneOf([200, 409, 422]);
+- name: 03 - Veículos
+  meta:
+    id: uts_4086320aa1db4a939aa4cb3883b96d09
+    created: 1795000000000
+    modified: 1795000000000
+    sortKey: 1795000000002
+  tests:
+  - name: Obter veículo excluído
+    meta:
+      id: ut_23659841c5cc4039b81b73f9e2ac1b86
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000023
+    requestId: req_b42d9410e48246dda3dcc860046f28ee
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.be.oneOf([404, 422]);
+  - name: Obter veículo
+    meta:
+      id: ut_5ed8a20836b145719d4a137706ad0419
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000017
+    requestId: req_c15b63cb8b664d78a3f44e649fd09345
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(200);
+      const body = JSON.parse(response.data);
+      expect(body).to.have.property('id');
+      expect(body).to.have.property('model');
+      expect(body).to.have.property('color');
+      expect(body).to.have.property('capacity');
+      expect(body.model).to.equal('Hatch');
+  - name: Criar veículo com placa inválida
+    meta:
+      id: ut_669202e4185c419c9bd8bb84e681d1d9
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000020
+    requestId: req_4d7b72d7d999410eab346a558c4054a2
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.be.oneOf([400, 422]);
+  - name: Criar veículo
+    meta:
+      id: ut_6a6418b7250a41089c50f05651ffdf47
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000015
+    requestId: req_db55fc2522814ea88837d9cf901ebcd2
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(201);
+      const body = JSON.parse(response.data);
+      expect(body).to.have.property('id');
+  - name: Criar veículo descartável
+    meta:
+      id: ut_6f249ecb31904034b9c4b5dd4751fe14
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000021
+    requestId: req_bc46de38f76c4a7c875c2d5210198de6
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(201);
+      const body = JSON.parse(response.data);
+      expect(body).to.have.property('id');
+  - name: Excluir veículo descartável
+    meta:
+      id: ut_97a917693d984dfd8630f0e615ff894e
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000022
+    requestId: req_2497a127d06e4207987d5a835e117b30
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(204);
+  - name: Atualizar veículo
+    meta:
+      id: ut_a21e0e9dac1a4163b23a436683510220
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000018
+    requestId: req_24b431c1febe47a9a27d3abf348ec97b
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(200);
+      const body = JSON.parse(response.data);
+      expect(body).to.have.property('id');
+  - name: Criar veículo sem modelo/cor
+    meta:
+      id: ut_cdb79e41922641fdb884d037e1239c06
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000019
+    requestId: req_4475f3d2f20f489f97ce8af7e02b938e
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.be.oneOf([400, 422]);
+  - name: Listar veículos
+    meta:
+      id: ut_ea615df6c7194bc7a803b6cf5b8f08d1
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000016
+    requestId: req_5fc13662b84d473b82fdf5ae3f7230af
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(200);
+      const body = JSON.parse(response.data);
+      expect(body).to.be.an('array').that.is.not.empty;
+      expect(body[0]).to.have.property('model');
+- name: 04 - Ofertas de carona
+  meta:
+    id: uts_5a8636db26b244309b86f48027604f90
+    created: 1795000000000
+    modified: 1795000000000
+    sortKey: 1795000000003
+  tests:
+  - name: Minhas ofertas (OPEN)
+    meta:
+      id: ut_00576cb2811f4dce832a2e36586c0bef
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000038
+    requestId: req_87deace47a754b838a40ec23d0d82e6a
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(200);
+      const body = JSON.parse(response.data);
+      expect(body).to.be.an('array').that.is.not.empty;
+  - name: Listar ofertas com enum inválido
+    meta:
+      id: ut_665570edd29a4cc7b3bd3708c8a7f3fb
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000037
+    requestId: req_5e25d2e5e69847b89eb25c30e1cc4740
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.be.oneOf([400, 422]);
+  - name: Criar oferta C (para cancelar reserva)
+    meta:
+      id: ut_6746f63c2aea481491e8bab4689be37d
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000026
+    requestId: req_0625adbe517648619cb66542d8504109
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(201);
+      const body = JSON.parse(response.data);
+      expect(body).to.have.property('id');
+  - name: Obter oferta A
+    meta:
+      id: ut_6adc6a18d393498f957805411c9db56b
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000034
+    requestId: req_bcae12df21fd422597022b6922d385be
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(200);
+      const body = JSON.parse(response.data);
+      expect(body).to.have.property('id');
+      expect(body).to.have.property('driver');
+      expect(body).to.have.property('vehicle');
+      expect(body).to.have.property('seatsCapacity');
+      expect(body).to.have.property('seatsTaken');
+      expect(body).to.have.property('origin');
+      expect(body).to.have.property('destination');
+      expect(body).to.have.property('status');
+      expect(body).to.have.property('departureDateTime');
+      expect(body).to.have.property('description');
+      expect(body.origin).to.equal('CENTRO');
+      expect(body.destination).to.equal('SAO_PEDRO');
+      expect(body.status).to.equal('AVAILABLE');
+      expect(body.seatsTaken).to.equal(0);
+  - name: Minhas ofertas sem status
+    meta:
+      id: ut_6fdd9e21fb6f4a8fa76a4053ea272c3d
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000040
+    requestId: req_2241e7c78e0f463a9bb1de01a52fc796
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.be.oneOf([400, 422]);
+  - name: Criar oferta F (para reserva via solicitação)
+    meta:
+      id: ut_7728543d4f0f42b3a13ab2c11d788586
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000028
+    requestId: req_94d3123add63438083f6909cfda678d6
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(201);
+      const body = JSON.parse(response.data);
+      expect(body).to.have.property('id');
+  - name: Criar oferta no passado
+    meta:
+      id: ut_7d31d2bf3bd64a08b830340758702e66
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000031
+    requestId: req_286a1837b1f64a3bbba98d5b68b470d6
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.be.oneOf([400, 422]);
+  - name: Ida e volta sem returnDateTime
+    meta:
+      id: ut_85bf163984e7432d960dd170460c87d3
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000033
+    requestId: req_521dfdecf0b544838fa0e754093eecd1
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.be.oneOf([400, 422]);
+  - name: Criar oferta com 5 vagas
+    meta:
+      id: ut_9566d2c04344446f9df1eb59425ae415
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000032
+    requestId: req_78510deff97e4f8281dc0639f04e2cdd
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.be.oneOf([400, 422]);
+  - name: Listar ofertas sem filtros
+    meta:
+      id: ut_a039a4ffbaa347a793bdaaa6af6fadbb
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000036
+    requestId: req_c324a30918eb485f80bdf5020f6b4983
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(200);
+      const body = JSON.parse(response.data);
+      expect(body).to.be.an('array');
+  - name: Criar oferta D (para rejeitar reserva)
+    meta:
+      id: ut_a3bb1ae049d44ca795e36cbb2bf123a4
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000027
+    requestId: req_aaf320cd21be4540af0acf9e312e9962
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(201);
+      const body = JSON.parse(response.data);
+      expect(body).to.have.property('id');
+  - name: Minhas ofertas (CLOSED)
+    meta:
+      id: ut_a8c6288517444270ac73234415921a3e
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000039
+    requestId: req_fbc81dedb6994187a6630aeb58fc27fa
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(200);
+      const body = JSON.parse(response.data);
+      expect(body).to.be.an('array');
+  - name: Listar ofertas com filtros (passageiro)
+    meta:
+      id: ut_ab6f889b4c834b34bcbc81bd87943ddd
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000035
+    requestId: req_f1c39df409ac4512975f4e89be1f655f
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(200);
+      const body = JSON.parse(response.data);
+      expect(body).to.be.an('array');
+      body.forEach(o => { expect(o.status).to.equal('AVAILABLE'); expect(o.origin).to.equal('CENTRO'); expect(o.destination).to.equal('SAO_PEDRO'); expect(o).to.not.have.property('vehicle'); });
+  - name: Criar oferta A (CENTRO → SAO_PEDRO)
+    meta:
+      id: ut_ba1a63c67de04feab14748fe7c1a412a
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000024
+    requestId: req_13d073a3d50046ea9a4a6bd8ebcf3659
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(201);
+      const body = JSON.parse(response.data);
+      expect(body).to.have.property('id');
+  - name: Criar oferta de ida e volta
+    meta:
+      id: ut_bcd25aed9d784b04b05a147ff76095c3
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000029
+    requestId: req_4fd36abc616a4bd4b6c17baac77a1df1
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(201);
+      const body = JSON.parse(response.data);
+      expect(body).to.have.property('id');
+  - name: Criar oferta B (para cancelar)
+    meta:
+      id: ut_e49c8f6c3ea841efbaa6df712d1b099e
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000025
+    requestId: req_a2e963544e0046b191579df3ea2cbc6a
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(201);
+      const body = JSON.parse(response.data);
+      expect(body).to.have.property('id');
+  - name: Oferta B aparece como CANCELLED
+    meta:
+      id: ut_e967b035588746a2848efeb0e17cecbd
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000043
+    requestId: req_091f8214e2ad4c5195561250a3d73905
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(200);
+      const body = JSON.parse(response.data);
+      expect(body.status).to.equal('CANCELLED');
+  - name: Atualizar oferta A
+    meta:
+      id: ut_ec3670570ce447738f87ddd9a39c4a32
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000041
+    requestId: req_e3dd109c21d548c1a50b856b1a6c077c
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(200);
+      const body = JSON.parse(response.data);
+      expect(body).to.have.property('id');
+  - name: Cancelar oferta B
+    meta:
+      id: ut_fc0ad404cd5141bd80fea8f8288e77eb
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000042
+    requestId: req_d8a10ce9e7be4db992bda8ab0e41bbcf
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(204);
+  - name: Criar oferta com origem = destino
+    meta:
+      id: ut_fd1124e0f11d41deb287e3d67bc8bc91
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000030
+    requestId: req_160fdd34d3704f5a9d5b7d757554e702
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.be.oneOf([400, 422]);
+  - name: Criar oferta além de 7 dias
+    meta:
+      id: ut_03741c4b069a4843aef0bb4fcddb97f1
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000031.5
+    requestId: req_752b12278c0a499dbbd0b5b575cde6b2
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.be.oneOf([400, 422]);
+- name: 02 - Usuários
+  meta:
+    id: uts_6d6fae7c485c47409bc8aa74ee2022d9
+    created: 1795000000000
+    modified: 1795000000000
+    sortKey: 1795000000001
+  tests:
+  - name: Obter meu perfil
+    meta:
+      id: ut_4764ca988f37404a834a1d59148eca3b
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000009
+    requestId: req_c3f43f8420d84a0ba7eec1f0868c10af
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(200);
+      const body = JSON.parse(response.data);
+      expect(body).to.have.property('id');
+      expect(body).to.have.property('name');
+      expect(body).to.have.property('email');
+      expect(body).to.have.property('pictureUrl');
+      expect(body).to.have.property('phoneNumber');
+      expect(body).to.have.property('address');
+  - name: Obter perfil de outro usuário (passageiro)
+    meta:
+      id: ut_7d8e1b6654384e5a862340c71a7e1903
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000010
+    requestId: req_171ac5c2acb84f2599cf57e64b66900b
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(200);
+      const body = JSON.parse(response.data);
+      expect(body).to.have.property('user');
+      expect(body).to.have.property('ridesAsDriverCount');
+      expect(body).to.have.property('ridesAsPassengerCount');
+      expect(body.ridesAsDriverCount).to.be.a('number');
+      expect(body.ridesAsPassengerCount).to.be.a('number');
+  - name: Atualizar meu perfil (passageiro)
+    meta:
+      id: ut_8a1c7b3f686c4011b64dd13a105f2a91
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000011
+    requestId: req_d682953c96524a8a9a683388530b74ce
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(200);
+      const body = JSON.parse(response.data);
+      expect(body.name).to.equal('Passageiro Teste IFast');
+      expect(body.address).to.equal('CENTRO');
+      expect(body.phoneNumber).to.equal('(38) 99999-9999');
+  - name: Atualizar perfil com endereço IFNMG (inválido)
+    meta:
+      id: ut_94b5da3296b04c1f84102c9777d71026
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000012
+    requestId: req_8482307215c04f92aaa4932d6ab3a5cb
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.be.oneOf([400, 422]);
+  - name: Atualizar perfil com nome curto
+    meta:
+      id: ut_dbc40f0342f847c997526cc718b9ef6b
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000014
+    requestId: req_84ae74af34be4124bf4df8bf59c694ec
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.be.oneOf([400, 422]);
+  - name: Atualizar perfil com telefone inválido
+    meta:
+      id: ut_f2233fa8b88c49389d9f73eac260254f
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000013
+    requestId: req_53b68adc426a4038b889d63fa67a9469
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.be.oneOf([400, 422]);
+- name: 09 - Segurança
+  meta:
+    id: uts_70a224b3ce1a4cb3842b670ff035cdf3
+    created: 1795000000000
+    modified: 1795000000000
+    sortKey: 1795000000008
+  tests:
+  - name: GET /vehicles sem token (401)
+    meta:
+      id: ut_0d758b7cd91348f5896ba20646cc23c4
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000099
+    requestId: req_296845c4bca24ac6929a28e9365fbc31
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(401);
+  - name: GET /bookings/my-bookings sem token (401)
+    meta:
+      id: ut_21a40bd9357748c3a2a91fbb1b24ee22
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000102
+    requestId: req_e392090a08554671aae92dd656da1d09
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(401);
+  - name: GET /users/me com token inválido (401)
+    meta:
+      id: ut_247198527216473695dbf44587c52d12
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000105
+    requestId: req_a96d9dd8efc9406ead444033ad834efc
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(401);
+  - name: GET /ride-offers sem token (401)
+    meta:
+      id: ut_3dd44be988cb41129eda688ecbba41af
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000100
+    requestId: req_2f0a711d273842c9bb4b15b9e3d745a1
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(401);
+  - name: GET /notifications sem token (401)
+    meta:
+      id: ut_6601c2f548594be1a715c7497d0c5b4c
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000103
+    requestId: req_63ac36e17ac64165b734d3386d908029
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(401);
+  - name: GET /dashboard sem token (401)
+    meta:
+      id: ut_6868a2a8653843ed974205ff1bec0222
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000104
+    requestId: req_81c7cb09d74246cdb3d4e2e3630d9568
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(401);
+  - name: GET /ride-requests sem token (401)
+    meta:
+      id: ut_711023c3fa1d44428a1e5ebbd9a8b9bf
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000101
+    requestId: req_3e78174b689b468aa83a27ffbc3af962
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(401);
+  - name: GET /users/me sem token (401)
+    meta:
+      id: ut_b552c3a762ce420a8c5818e64b24cb01
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000098
+    requestId: req_b8d14600d87248db8b491e942c8b970e
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(401);
+  - name: Rota inexistente (404)
+    meta:
+      id: ut_c5dd5986ef60499db748eac4d2c57b79
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000106
+    requestId: req_12b62054ab5f4cbf92dc34b3692a6784
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(404);
+- name: 07 - Notificações
+  meta:
+    id: uts_efe50b7311de4b1fa28be9ec84d1f9f3
+    created: 1795000000000
+    modified: 1795000000000
+    sortKey: 1795000000006
+  tests:
+  - name: Listar notificações com size=100
+    meta:
+      id: ut_1d61a1b45bfc4103a4988ee2cd6b0e71
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000084
+    requestId: req_cd43f59c8fcc437fa85efe427a4f7ad2
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.be.oneOf([400, 422]);
+  - name: Excluir notificação
+    meta:
+      id: ut_27ebd3ba680f476590a1450035055430
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000090
+    requestId: req_e491ee87df5c423ca5c585100cfcd7da
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(204);
+  - name: Passageiro tenta marcar notificação do motorista
+    meta:
+      id: ut_abc4b42d45c343b7b66d9bee91e87726
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000087
+    requestId: req_f464c374e9a945b09b377d15c44f30ba
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.be.oneOf([403, 404, 422]);
+  - name: Listar notificações com size=0
+    meta:
+      id: ut_bc2d0909e29f48e084ddd9697df6b5af
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000085
+    requestId: req_adee18d54f164b42be100c126022f73e
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.be.oneOf([400, 422]);
+  - name: Listar notificações com page/size
+    meta:
+      id: ut_c345559a5e27498a9ce78903deb07166
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000083
+    requestId: req_67484b2e173a4b88a0e614330c8eb887
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(200);
+      const body = JSON.parse(response.data);
+      expect(body.content.length).to.be.at.most(1);
+  - name: Passageiro tenta excluir notificação do motorista
+    meta:
+      id: ut_c85cb52332314c5ab3c95b982c0ab526
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000089
+    requestId: req_71b66a7b7a284f6e86f9ce9720b6528f
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.be.oneOf([403, 404, 422]);
+  - name: Contagem de não lidas
+    meta:
+      id: ut_d4fecaddcbff4f0eb2a292051c4efcef
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000086
+    requestId: req_704d546507ee4583a4cc77a94f6c348d
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(200);
+      const body = JSON.parse(response.data);
+      expect(body).to.be.a('number');
+      expect(body).to.be.at.least(0);
+  - name: Marcar notificação como lida
+    meta:
+      id: ut_e3cb5f951ef141feb821ad61807a89ec
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000088
+    requestId: req_f672ab4906bc4bf8b3b9fcc4c371cf8c
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(204);
+  - name: Listar notificações do motorista
+    meta:
+      id: ut_e80faee10eb24bbead3b7c8f2fc6c346
+      created: 1795000000000
+      modified: 1795000000000
+      sortKey: 1795000000082
+    requestId: req_4d2a59c7db5b4aceae4fad753d5ecdc8
+    code: |
+      const response = await insomnia.send();
+      expect(response.status).to.equal(200);
+      const body = JSON.parse(response.data);
+      expect(body).to.have.property('content');
+      expect(body).to.have.property('hasNext');
+      expect(body.content).to.be.an('array').that.is.not.empty;
+      expect(body.content[0]).to.have.all.keys('id','title','message','read','rideOfferId','createdAt');
+      expect(body.hasNext).to.be.a('boolean');
