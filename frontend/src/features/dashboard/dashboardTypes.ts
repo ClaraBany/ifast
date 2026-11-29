@@ -54,11 +54,11 @@ export const dashboardPresetLabels: Record<DashboardPreset, string> = {
 };
 
 export const dashboardWeekdayLabels: Record<string, string> = {
-  MONDAY: "Segunda-feira",
-  TUESDAY: "Terça-feira",
-  WEDNESDAY: "Quarta-feira",
-  THURSDAY: "Quinta-feira",
-  FRIDAY: "Sexta-feira",
-  SATURDAY: "Sábado",
-  SUNDAY: "Domingo",
+  MONDAY: "Seg",
+  TUESDAY: "Ter",
+  WEDNESDAY: "Qua",
+  THURSDAY: "Qui",
+  FRIDAY: "Sex",
+  SATURDAY: "Sáb",
+  SUNDAY: "Dom",
 };

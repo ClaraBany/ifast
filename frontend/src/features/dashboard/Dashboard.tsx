@@ -283,7 +283,10 @@ export default function Dashboard() {
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={weekdayData}>
                       <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="label" />
+                      <XAxis
+                        dataKey="label"
+                        padding={{ left: 20, right: 20 }}
+                      />
                       <YAxis allowDecimals={false} width={20} />
                       <Tooltip />
                       <Line
