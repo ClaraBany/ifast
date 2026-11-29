@@ -81,10 +81,17 @@ export default function Dashboard() {
     return <RetryError onRetry={refetch} isFetching={isFetching} />;
   }
 
-  const periodData = (data?.ridesByPeriod ?? []).map((point) => ({
-    label: periodLabels[point.label as Period] ?? point.label,
-    count: point.count,
-  }));
+  const periodOrder: Record<string, number> = {
+    [Period.MORNING]: 0,
+    [Period.AFTERNOON]: 1,
+    [Period.EVENING]: 2,
+  };
+  const periodData = [...(data?.ridesByPeriod ?? [])]
+    .sort((a, b) => (periodOrder[a.label] ?? 3) - (periodOrder[b.label] ?? 3))
+    .map((point) => ({
+      label: periodLabels[point.label as Period] ?? point.label,
+      count: point.count,
+    }));
   const neighborhoodData = (data?.ridesByNeighboors ?? [])
     .map((point) => ({
       label: NeighborhoodsLabels[point.label as Neighborhoods] ?? point.label,
