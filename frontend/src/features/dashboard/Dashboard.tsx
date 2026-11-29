@@ -285,6 +285,7 @@ export default function Dashboard() {
                       <CartesianGrid strokeDasharray="3 3" />
                       <XAxis
                         dataKey="label"
+                        interval={0}
                         padding={{ left: 20, right: 20 }}
                       />
                       <YAxis allowDecimals={false} width={20} />
