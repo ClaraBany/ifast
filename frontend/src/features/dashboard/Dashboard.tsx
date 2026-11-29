@@ -203,7 +203,7 @@ export default function Dashboard() {
             <DashboardKPI
               icon={<Users className="size-5" />}
               color="tertiary"
-              title="Usuários cadastrado"
+              title="Usuários Cadastrados"
               data={data?.registeredUsers}
               sub="No período selecionado"
             />
@@ -211,7 +211,7 @@ export default function Dashboard() {
             <DashboardKPI
               icon={<CircleCheckBig className="size-5" />}
               color="secondary"
-              title="Caronas concluídas"
+              title="Caronas Concluídas"
               data={data?.completedRides}
               sub="No período selecionado"
             />
@@ -219,7 +219,7 @@ export default function Dashboard() {
             <DashboardKPI
               icon={<CircleX className="size-5" />}
               color="danger"
-              title="Caronas canceladas"
+              title="Caronas Canceladas"
               data={data?.cancelledRides}
               sub="No período selecionado"
             />
@@ -250,7 +250,7 @@ export default function Dashboard() {
               </article>
 
               <article className="rounded-2xl bg-white p-4 box-shadow">
-                <p className="text-label">Caronas por bairro</p>
+                <p className="text-label">Caronas por Bairro</p>
 
                 <div className="mt-4" style={{ height: neighborhoodChartHeight }}>
                   <ResponsiveContainer width="100%" height="100%">
