@@ -118,7 +118,7 @@ export default function Dashboard() {
       <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <DashboardKPI
           icon={<img src={RequestIcon} alt="" className="size-6 object-contain" />}
-          color="pending"
+          color="tertiary"
           title="Pedidos Pendentes"
           data={data?.openRequests}
           sub="No momento"
@@ -202,7 +202,7 @@ export default function Dashboard() {
           <section className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <DashboardKPI
               icon={<Users className="size-5" />}
-              color="tertiary"
+              color="pending"
               title="Usuários Cadastrados"
               data={data?.registeredUsers}
               sub="No período selecionado"
