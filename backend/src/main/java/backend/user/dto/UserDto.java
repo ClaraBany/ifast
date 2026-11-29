@@ -2,6 +2,7 @@ package backend.user.dto;
 
 import backend.shared.enums.Neighborhoods;
 import backend.user.User;
+import backend.user.enums.UserRole;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
@@ -16,6 +17,7 @@ public class UserDto {
     private String pictureUrl;
     private String phoneNumber;
     private Neighborhoods address;
+    private UserRole role;
 
     public UserDto(User user) {
         this.id = user.getId();
@@ -24,5 +26,6 @@ public class UserDto {
         this.pictureUrl = user.getPictureUrl();
         this.phoneNumber = user.getPhoneNumber();
         this.address = user.getAddress();
+        this.role = user.getRole();
     }
 }   

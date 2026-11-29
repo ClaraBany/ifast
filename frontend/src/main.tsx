@@ -27,6 +27,8 @@ import OfferForm from "@ride-offer/OfferForm";
 import NotFoundPage from "./NotFoundPage";
 import History from "@my-rides/History";
 import Notifications from "@notification/Notifications";
+import RequireAdmin from "@auth/RequireAdmin";
+import Dashboard from "@dashboard/Dashboard";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -72,6 +74,10 @@ const router = createBrowserRouter([
           { path: "/vehicles", element: <Vehicles /> },
           { path: "/vehicles/create", element: <VehicleForm /> },
           { path: "/vehicles/:id/edit", element: <VehicleForm /> },
+          {
+            element: <RequireAdmin />,
+            children: [{ path: "/dashboard", element: <Dashboard /> }],
+          },
         ],
       },
     ],

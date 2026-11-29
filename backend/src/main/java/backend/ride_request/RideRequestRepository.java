@@ -1,6 +1,7 @@
 package backend.ride_request;
 
 import backend.shared.enums.Neighborhoods;
+import backend.ride_request.enums.StatusRequest;
 import backend.user.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
@@ -43,4 +44,6 @@ public interface RideRequestRepository extends JpaRepository<RideRequest, Long>,
             @Param("destination") Neighborhoods destination,
             @Param("departure") LocalDateTime departure,
             @Param("driver") User driver);
+
+    long countByStatus(StatusRequest status);
 }
