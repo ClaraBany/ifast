@@ -58,6 +58,10 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(status).body(new ErrorResponseDto(message, details));
     }
 
+    private ResponseEntity<ErrorResponseDto> respond(HttpStatus status, String message, List<String> details) {
+        return ResponseEntity.status(status).body(new ErrorResponseDto(message, details));
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorResponseDto> handleValidation(MethodArgumentNotValidException e, HttpServletRequest request) {
         List<String> details = e.getBindingResult().getFieldErrors()
@@ -121,8 +125,14 @@ public class GlobalExceptionHandler {
         return buildResponse(e, request, HttpStatus.UNAUTHORIZED, e.getMessage(), null);
     }
 
-    @ExceptionHandler({InvalidGoogleTokenException.class, TokenJwtInvalidException.class})
-    public ResponseEntity<ErrorResponseDto> handleInvalidToken(Exception e, HttpServletRequest request) {
+    @ExceptionHandler(TokenJwtInvalidException.class)
+    public ResponseEntity<ErrorResponseDto> handleInvalidJwt(TokenJwtInvalidException e, HttpServletRequest request) {
+        logger.debug("Path={} | Exception={}", request.getRequestURI(), e.getClass().getSimpleName());
+        return respond(HttpStatus.UNAUTHORIZED, e.getMessage(), null);
+    }
+
+    @ExceptionHandler(InvalidGoogleTokenException.class)
+    public ResponseEntity<ErrorResponseDto> handleInvalidGoogleToken(InvalidGoogleTokenException e, HttpServletRequest request) {
         return buildResponse(e, request, HttpStatus.UNAUTHORIZED, e.getMessage(), null);
     }
 
