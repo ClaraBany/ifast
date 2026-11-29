@@ -11,6 +11,7 @@ import backend.ride_booking.RideBookingRepository;
 import backend.ride_booking.enums.StatusBooking;
 import backend.ride_request.RideRequestRepository;
 import backend.shared.dto.IdCountDto;
+import backend.vehicle.VehicleDto;
 import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
@@ -71,7 +72,7 @@ public class RideOfferService {
 
     @Transactional
     public IdResponseDto create(CreateRideOfferDto rideOfferDto, User user) {
-        validateOffer(rideOfferDto);
+        validateSeats(rideOfferDto.vehicle(), rideOfferDto.seatsCapacity());
 
         RideOffer rideOffer = save(
             new RideOffer(),
@@ -101,7 +102,7 @@ public class RideOfferService {
 
     @Transactional
     public IdResponseDto update(Long rideOfferId, CreateRideOfferDto rideOfferDto, User user) {
-        validateOffer(rideOfferDto);
+        validateSeats(rideOfferDto.vehicle(), rideOfferDto.seatsCapacity());
 
         RideOffer rideOffer = rideOfferRepository.findByIdAndDriver(rideOfferId, user)
             .orElseThrow(EntityNotFoundException::new);
@@ -149,9 +150,9 @@ public class RideOfferService {
         notificationService.createForUsers(dto, passengers);
     }
 
-    private void validateOffer(CreateRideOfferDto dto) {
-        Integer vehicleCapacity = dto.vehicle().getCapacity();
-        if (vehicleCapacity == null || dto.seatsCapacity() > vehicleCapacity) {
+    public void validateSeats(VehicleDto vehicle, Integer seatsCapacity) {
+        Integer vehicleCapacity = vehicle.getCapacity();
+        if (vehicleCapacity == null || seatsCapacity > vehicleCapacity) {
             throw new InvalidSeatsCapacityException();
         }
     }
