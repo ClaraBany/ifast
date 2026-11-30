@@ -1,5 +1,5 @@
 import type { Vehicle } from "./vehicleTypes";
-import { Trash2, Car, LoaderCircle } from "lucide-react";
+import { Trash2, LoaderCircle } from "lucide-react";
 import { del } from "./vehicleService";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router";
