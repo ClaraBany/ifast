@@ -481,8 +481,8 @@ export default function OfferForm({ recurring = false }: { recurring?: boolean }
                                     : [...(field.value ?? []), value],
                                 )
                               }
-                              className={`min-h-12.5 w-full rounded-lg px-3 text-sm text-slate-900 transition-colors ${
-                                isSelected ? "bg-primary-selected" : "bg-neutral-light"
+                              className={`min-h-12.5 w-full rounded-lg px-3 text-sm cursor-pointer text-slate-900 transition-all ${
+                                isSelected ? "bg-primary-selected box-shadow" : "bg-neutral-light"
                               }`}
                             >
                               {weekdayLabels[value]}
