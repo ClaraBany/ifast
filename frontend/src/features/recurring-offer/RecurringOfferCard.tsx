@@ -44,7 +44,9 @@ export default function RecurringOfferCard({ offer }: RecurringOfferCardProps) {
         </p>
         <div className="flex flex-wrap gap-2">
           {weekdayNames.map((label) => (
-            <div className="rounded-lg bg-primary-selected px-2 py-0.5">{label}</div>
+            <div key={label} className="rounded-lg bg-primary-selected px-2 py-0.5">
+              {label}
+            </div>
           ))}
         </div>
         <div className="flex gap-5">
