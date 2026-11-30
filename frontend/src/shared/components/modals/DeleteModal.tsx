@@ -25,7 +25,7 @@ export function DeleteModal({
       <Dialog.Portal>
         <Dialog.Overlay className="modal-overlay" />
         <Dialog.Content className="modal-content">
-          <div className="flex flex-col items-center gap-2 text-danger">
+          <div className="flex flex-col items-center gap-2 text-center text-danger">
             <OctagonAlert size={45} strokeWidth={1.5} />
             <h3>{title}</h3>
           </div>

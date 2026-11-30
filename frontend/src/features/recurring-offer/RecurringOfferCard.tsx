@@ -12,7 +12,7 @@ import { Ripples } from "react-ripples-continued";
 
 type RecurringOfferCardProps = {
   offer: RecurringOfferSummary;
-  isExpired: boolean
+  isExpired: boolean;
 };
 
 export default function RecurringOfferCard({ offer, isExpired }: RecurringOfferCardProps) {
@@ -85,7 +85,9 @@ export default function RecurringOfferCard({ offer, isExpired }: RecurringOfferC
       <DeleteModal
         open={deleteOpen}
         title="Excluir Oferta Recorrente"
-        message={"Tem certeza que deseja excluir essa oferta recorrente?\n As ofertas que já foram criadas não serão alteradas."}
+        message={
+          "Tem certeza que deseja excluir essa oferta recorrente?\n As ofertas que já foram criadas não serão alteradas."
+        }
         isLoading={isPending}
         onConfirm={() => deleteOffer(offer.id)}
         onCancel={() => setDeleteOpen(false)}
