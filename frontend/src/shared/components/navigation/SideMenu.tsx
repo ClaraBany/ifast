@@ -38,7 +38,7 @@ export default function SideMenu({ open, setOpen }: SideMenuProps) {
               <Ripples color="var(--ripple-dark)" />
             </Link>
 
-            <Link to={""} className="btn btn-side-menu" onClick={() => setOpen(false)}>
+            <Link to={"recurring-offers"} className="btn btn-side-menu" onClick={() => setOpen(false)}>
               <RefreshCcw />
               Ofertas Recorrentes
               <Ripples color="var(--ripple-dark)" />

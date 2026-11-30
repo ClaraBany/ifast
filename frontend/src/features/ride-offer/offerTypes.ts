@@ -1,5 +1,7 @@
 import { validateDateRange, validateOriginDestination } from "@shared/types/filter";
 import { Neighborhoods } from "@shared/types/neighborhoods";
+import { Weekday } from "@shared/types/weekdays";
+import { getMinDate } from "@shared/utils/dateLimits";
 import { type UserSummary } from "@user/userTypes";
 import type { VehicleOptionalId } from "@vehicle/vehicleTypes";
 import z from "zod";
@@ -93,8 +95,12 @@ export const rideOfferSchema = z
     destination: z.enum(Neighborhoods, { message: "Escolha um destino válido" }),
 
     isRoundTrip: z.boolean().default(false),
+    isRecurring: z.boolean().default(false),
 
-    date: z.iso.date("Informe a data da carona"),
+    date: z.iso.date("Informe a data da carona").or(z.literal("")).optional(),
+    daysOfWeek: z.array(z.enum(Weekday)).default([]),
+    dateLimit: z.iso.date("Informe a data limite").or(z.literal("")).optional(),
+
     departureTime: z.iso.time({ precision: -1, error: "Informe a hora de saída" }),
     returnTime: z.iso.time({ precision: -1, error: "Informe um horário válido" }).or(z.literal("")).optional(),
 
@@ -113,14 +119,45 @@ export const rideOfferSchema = z
   })
   .superRefine((data, ctx) => {
     validateOriginDestination(data, ctx);
-    validateDateRange(data.date, ctx);
 
-    if (data.date && data.departureTime && new Date(`${data.date}T${data.departureTime}`) < new Date()) {
+    if (data.isRecurring) {
+      if (data.daysOfWeek.length === 0) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["daysOfWeek"],
+          message: "Selecione ao menos um dia da semana",
+        });
+      }
+
+      if (!data.dateLimit) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["dateLimit"],
+          message: "Informe a data limite",
+        });
+      } else if (data.dateLimit < getMinDate()) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["dateLimit"],
+          message: "A data limite não pode ser anterior a hoje",
+        });
+      }
+    } else if (!data.date) {
       ctx.addIssue({
         code: "custom",
-        path: ["departureTime"],
-        message: "O horário de saída não pode ser anterior ao horário atual",
+        path: ["date"],
+        message: "Informe a data da carona",
       });
+    } else {
+      validateDateRange(data.date, ctx);
+
+      if (data.departureTime && new Date(`${data.date}T${data.departureTime}`) < new Date()) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["departureTime"],
+          message: "O horário de saída não pode ser anterior ao horário atual",
+        });
+      }
     }
 
     if (data.isRoundTrip) {

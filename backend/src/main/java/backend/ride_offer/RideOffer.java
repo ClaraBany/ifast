@@ -124,8 +124,4 @@ public class RideOffer {
         this.seatsTaken--;
         refreshAvailability();
     }
-
-    //TODO: adicionar ride_offer_template
-    // @Column(nullable = true)
-    // private String ride_offer_template;
 }
