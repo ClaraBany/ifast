@@ -39,7 +39,7 @@ export default function RecurringOfferCard({ offer, isExpired }: RecurringOfferC
         to={`/recurring-offers/${offer.id}/edit`}
         className="flex flex-1 flex-col items-start gap-2 after:absolute after:inset-0 after:content-['']"
       >
-        <p className="text-label">
+        <p>
           {NeighborhoodsLabels[offer.origin]} <ArrowRight className="mb-1 inline size-4" />{" "}
           {NeighborhoodsLabels[offer.destination]}
         </p>
@@ -58,7 +58,7 @@ export default function RecurringOfferCard({ offer, isExpired }: RecurringOfferC
           {offer.isRoundTrip && offer.returnTime && <p>Volta: {offer.returnTime.slice(0, 5)}</p>}
         </div>
 
-        <div className="flex-center gap-5">
+        <div className="flex flex-wrap gap-x-5 gap-y-2">
           <div className="flex-center gap-2">
             <Users size={15} />
             <p>Vagas: {offer.seatsCapacity}</p>
