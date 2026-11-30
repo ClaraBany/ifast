@@ -50,14 +50,14 @@ export default function Profile() {
             href={whatsappUrl}
             target="_blank"
             rel="noreferrer"
-            className="flex-center size-8 rounded-full bg-[#25D366] text-white transition-colors hover:brightness-110"
+            className="flex-center size-9 rounded-full bg-[#25D366] text-white transition-colors hover:brightness-110"
             aria-label="Conversar pelo WhatsApp"
           >
-            <MessageCircle size={24} />
+            <MessageCircle size={22} />
           </a>
         )}
         {isOwnProfile && (
-          <Link to={"/profile/edit"} className="icon-btn">
+          <Link to="/profile/edit" className="icon-btn" aria-label="Editar perfil">
             <SquarePen className="text-secondary" size={24} />
             <Ripples color="var(--ripple-dark)" />
           </Link>
@@ -74,20 +74,20 @@ export default function Profile() {
           <h3 className="text-lg">Caronas</h3>
 
           <div className="grid grid-cols-2 gap-4">
-            <div className="flex-column gap-1.5 rounded-lg bg-white p-2.5 box-shadow">
-              <div className="flex items-center gap-2.5">
-                <div className="flex-center size-7 rounded-full bg-secondary text-white">
-                  <Car size={16} />
+            <div className="flex-column gap-2 rounded-lg bg-white p-3 box-shadow">
+              <div className="flex items-center gap-3">
+                <div className="flex-center size-8 shrink-0 rounded-full bg-secondary text-white">
+                  <Car size={18} />
                 </div>
                 <p className="font-semibold text-secondary">{profile.ridesAsDriverCount ?? 0}</p>
               </div>
               <p className="text-sm">Como motorista</p>
             </div>
 
-            <div className="flex-column gap-1.5 rounded-lg bg-white p-2.5 box-shadow">
-              <div className="flex items-center gap-2.5">
-                <div className="flex-center size-7 rounded-full bg-tertiary text-white">
-                  <Users size={16} />
+            <div className="flex-column gap-2 rounded-lg bg-white p-3 box-shadow">
+              <div className="flex items-center gap-3">
+                <div className="flex-center size-8 shrink-0 rounded-full bg-tertiary text-white">
+                  <Users size={18} />
                 </div>
                 <p className="font-semibold text-tertiary">{profile.ridesAsPassengerCount ?? 0}</p>
               </div>
@@ -96,24 +96,27 @@ export default function Profile() {
           </div>
         </section>
 
-        <section className="flex-column w-full gap-2">
+        <section className="flex-column w-full gap-3">
           <h3 className="text-lg">Dados pessoais</h3>
 
-          <div className="flex-column w-full gap-3 rounded-2xl bg-white px-5 py-4">
-            <div className="flex items-center gap-2">
-              <div className="flex-center size-6 shrink-0 rounded-full bg-primary-selected text-primary">
-                <Mail size={14} />
+          <div className="flex-column w-full gap-3 rounded-2xl bg-white px-4 py-4 sm:px-5">
+            <div className="flex items-center gap-3">
+              <div className="flex-center size-7 shrink-0 rounded-full bg-primary-selected text-primary">
+                <Mail size={15} />
               </div>
               <p className="text-sm">
-                <span className="font-medium">Email</span> {profile.user.email}
+                <span className="mr-1.5 font-semibold">Email</span>
+                {profile.user.email}
               </p>
             </div>
-            <div className="flex items-center gap-2">
-              <div className="flex-center size-6 shrink-0 rounded-full bg-primary-selected text-primary">
-                <Phone size={14} />
+
+            <div className="flex items-center gap-3">
+              <div className="flex-center size-7 shrink-0 rounded-full bg-primary-selected text-primary">
+                <Phone size={15} />
               </div>
               <p className="text-sm">
-                <span className="font-medium">Contato</span> {profile.user.phoneNumber ?? "(não definido)"}
+                <span className="mr-1.5 font-semibold">Contato</span>
+                {profile.user.phoneNumber ?? "(não definido)"}
               </p>
             </div>
           </div>
