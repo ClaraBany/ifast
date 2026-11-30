@@ -71,7 +71,7 @@ export default function Profile() {
         </section>
 
         <section className="flex-column w-full gap-2">
-          <h3 className="text-lg">Caronas</h3>
+          <h3 className="text-lg">Caronas Concluídas</h3>
 
           <div className="grid grid-cols-2 gap-4">
             <div className="flex-column gap-2 rounded-lg bg-white p-3 box-shadow">
