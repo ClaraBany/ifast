@@ -20,6 +20,8 @@ import { getCounterpart, Neighborhoods } from "@shared/types/neighborhoods";
 import { weekdayLabels, workdays } from "@shared/types/weekdays";
 import { getMaxDate, getMinDate } from "@shared/utils/dateLimits";
 import { createForRequest } from "@ride-booking/bookingService";
+import VehicleColorSelect from "@vehicle/VehicleColorSelect";
+
 import {
   create as createRecurring,
   get as getRecurring,
@@ -70,6 +72,7 @@ export default function OfferForm({ recurring = false }: { recurring?: boolean }
       daysOfWeek: [],
       date: requestDate ?? getMinDate(),
       seatsCapacity: 1,
+      color: "",
     },
   });
 
@@ -359,19 +362,7 @@ export default function OfferForm({ recurring = false }: { recurring?: boolean }
                 {errors.model && <span>{errors.model.message}</span>}
               </div>
 
-              <div className="field w-1/3 md:w-full">
-                <label htmlFor="color">Cor</label>
-                <input
-                  {...register("color")}
-                  readOnly={!!selectedVehicle}
-                  className="read-only:cursor-not-allowed read-only:opacity-60"
-                  aria-invalid={errors.color ? "true" : "false"}
-                  type="text"
-                  placeholder="Digite a cor do veículo"
-                  id="color"
-                ></input>
-                {errors.color && <span>{errors.color.message}</span>}
-              </div>
+              <VehicleColorSelect control={control} name="color" label="Cor" placeholder="Escolha a cor" />
             </div>
           </div>
 
@@ -481,7 +472,7 @@ export default function OfferForm({ recurring = false }: { recurring?: boolean }
                                     : [...(field.value ?? []), value],
                                 )
                               }
-                              className={`min-h-12.5 w-full rounded-lg px-3 text-sm cursor-pointer text-slate-900 transition-all ${
+                              className={`min-h-12.5 w-full cursor-pointer rounded-lg px-3 text-sm text-slate-900 transition-all ${
                                 isSelected ? "bg-primary-selected box-shadow" : "bg-neutral-light"
                               }`}
                             >
