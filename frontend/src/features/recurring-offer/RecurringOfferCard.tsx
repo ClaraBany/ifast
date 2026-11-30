@@ -12,9 +12,10 @@ import { Ripples } from "react-ripples-continued";
 
 type RecurringOfferCardProps = {
   offer: RecurringOfferSummary;
+  isExpired: boolean
 };
 
-export default function RecurringOfferCard({ offer }: RecurringOfferCardProps) {
+export default function RecurringOfferCard({ offer, isExpired }: RecurringOfferCardProps) {
   const [deleteOpen, setDeleteOpen] = useState(false);
   const weekdayNames = offer.weekDays.map((day) => weekdayLabels[day]);
   const { fullDate: dateLimit } = formatDepartureDateTime(offer.dateLimit);
@@ -29,8 +30,8 @@ export default function RecurringOfferCard({ offer }: RecurringOfferCardProps) {
   });
 
   return (
-    <div className="card-container border-primary">
-      <div className="card-badge bg-primary">
+    <div className={`card-container ${isExpired ? "border-neutral-dark" : "border-primary"}`}>
+      <div className={`card-badge ${isExpired ? "bg-neutral-dark" : "bg-primary"}`}>
         <RefreshCcw className="size-5" />
       </div>
 
@@ -44,7 +45,10 @@ export default function RecurringOfferCard({ offer }: RecurringOfferCardProps) {
         </p>
         <div className="flex flex-wrap gap-2">
           {weekdayNames.map((label) => (
-            <div key={label} className="rounded-lg bg-primary-selected px-2 py-0.5">
+            <div
+              key={label}
+              className={`rounded-lg px-2 py-0.5 ${isExpired ? "bg-neutral-light" : "bg-primary-selected"}`}
+            >
               {label}
             </div>
           ))}
@@ -81,9 +85,7 @@ export default function RecurringOfferCard({ offer }: RecurringOfferCardProps) {
       <DeleteModal
         open={deleteOpen}
         title="Excluir Oferta Recorrente"
-        message={
-          "Tem certeza que deseja excluir essa oferta recorrente?\n As ofertas que já foram criadas não serão alteradas."
-        }
+        message={"Tem certeza que deseja excluir essa oferta recorrente?\n As ofertas que já foram criadas não serão alteradas."}
         isLoading={isPending}
         onConfirm={() => deleteOffer(offer.id)}
         onCancel={() => setDeleteOpen(false)}

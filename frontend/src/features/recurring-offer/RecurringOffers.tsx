@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { LoaderCircle, Plus, RefreshCcw } from "lucide-react";
+import { CalendarX, LoaderCircle, Plus, RefreshCcw } from "lucide-react";
 import { Link } from "react-router";
 import { useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
@@ -8,6 +8,7 @@ import { PageHeader } from "@shared/components/navigation/PageHeader";
 import RecurringOfferCard from "./RecurringOfferCard";
 import { getAll } from "./recurringOfferService";
 import { MAX_DAYS_AHEAD } from "@shared/constants";
+import { getMinDate } from "@shared/utils/dateLimits";
 
 const RECURRING_OFFERS_INTRO_STORAGE_KEY = "ifast-recurring-offers-intro-dismissed";
 
@@ -25,6 +26,9 @@ export default function RecurringOffers() {
     queryFn: getAll,
   });
 
+  const activeOffers = offers.filter((offer) => offer.dateLimit >= getMinDate());
+  const expiredOffers = offers.filter((offer) => offer.dateLimit < getMinDate());
+
   return (
     <>
       <title>Ofertas Recorrentes</title>
@@ -37,11 +41,41 @@ export default function RecurringOffers() {
           <LoaderCircle className="animate-spin text-primary" size={40} />
         </div>
       ) : (
-        <div className="mb-16 grid grid-cols-1 gap-7.5 md:grid-cols-2">
+        <div className="mb-16 flex flex-col gap-7.5">
           {offers.length === 0 ? (
             <p className="text-neutral-dark">Você ainda não tem nenhuma oferta recorrente.</p>
           ) : (
-            offers.map((offer) => <RecurringOfferCard key={offer.id} offer={offer} />)
+            <>
+              {activeOffers.length > 0 && (
+                <section>
+                  {expiredOffers.length > 0 && (
+                    <div className="mb-3 flex items-center gap-2">
+                      <RefreshCcw className="text-primary" />
+                      <h3>Ativas</h3>
+                    </div>
+                  )}
+                  <div className="grid grid-cols-1 gap-7.5 md:grid-cols-2">
+                    {activeOffers.map((offer) => (
+                      <RecurringOfferCard key={offer.id} offer={offer} isExpired={false} />
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {expiredOffers.length > 0 && (
+                <section>
+                  <div className="mb-3 flex items-center gap-2">
+                    <CalendarX className="text-neutral-dark" />
+                    <h3>Expiradas</h3>
+                  </div>
+                  <div className="grid grid-cols-1 gap-7.5 md:grid-cols-2">
+                    {expiredOffers.map((offer) => (
+                      <RecurringOfferCard key={offer.id} offer={offer} isExpired={true} />
+                    ))}
+                  </div>
+                </section>
+              )}
+            </>
           )}
         </div>
       )}
