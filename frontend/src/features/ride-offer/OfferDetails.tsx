@@ -15,6 +15,7 @@ import { SuccessModal } from "@shared/components/modals/SucessModal";
 import { NeighborhoodsLabels } from "@shared/types/neighborhoods";
 import { getByOffer, cancel as cancelBooking, createForOffer, accept, reject } from "@ride-booking/bookingService";
 import BookingOfferCard from "@ride-booking/BookingOfferCard";
+import VehicleInfo from "@vehicle/VehicleInfo";
 
 type OfferAction = {
   label: string;
@@ -240,23 +241,7 @@ export default function OfferDetails() {
         <h3>Veículo</h3>
 
         <div className="flex-column w-full gap-2.5 rounded-2xl bg-white px-6 py-4">
-          <div className="flex-center justify-between gap-2.5 md:flex-col md:items-start">
-            <span>
-              <span className="text-label">Modelo: </span>
-              {offer.vehicle.model}
-            </span>
-            <span>
-              <span className="text-label">Cor: </span>
-              {offer.vehicle.color}
-            </span>
-          </div>
-
-          {offer.vehicle.plate && (
-            <p>
-              <span className="text-label">Placa: </span>
-              {offer.vehicle.plate}
-            </p>
-          )}
+          <VehicleInfo vehicle={offer.vehicle} showCapacity={false} />
         </div>
       </section>
 
