@@ -2,6 +2,7 @@ package backend.shared.handlers;
 
 import java.util.List;
 import java.util.UUID;
+import org.slf4j.event.Level;
 
 import backend.ride_request.exceptions.InvalidRideRequestStateException;
 import org.slf4j.Logger;
@@ -41,8 +42,8 @@ public class GlobalExceptionHandler {
 
     private static final Logger logger = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
-    private ResponseEntity<ErrorResponseDto> buildResponse
-        (Exception e, HttpServletRequest request, HttpStatus status, 
+    private ResponseEntity<ErrorResponseDto> buildResponse(
+        Exception e, HttpServletRequest request, HttpStatus status,
         String message, List<String> details) {
 
         String errorId = UUID.randomUUID().toString();
@@ -51,10 +52,24 @@ public class GlobalExceptionHandler {
             logger.error("ErrorId={} | Path={} | Status={} | Exception={}",
                 errorId, request.getRequestURI(), status.value(), e.toString(), e);
         } else {
-            logger.warn("ErrorId={} | Path={} | Status={} | Exception={} | Message={}",
-                errorId, request.getRequestURI(), status.value(), e.getClass().getSimpleName(), e.getMessage());
+            logClientError(errorId, e, request, status);
         }
 
+        return respond(status, message, details);
+    }
+
+    private void logClientError(String errorId, Exception e, HttpServletRequest request, HttpStatus status) {
+        Level level = switch (status) {
+            case BAD_REQUEST, CONFLICT -> Level.INFO;
+            case NOT_FOUND, METHOD_NOT_ALLOWED -> Level.DEBUG;
+            default -> Level.WARN; // 401, 403, 422
+        };
+
+        logger.atLevel(level).log("ErrorId={} | Path={} | Status={} | Exception={} | Message={}",
+            errorId, request.getRequestURI(), status.value(), e.getClass().getSimpleName(), e.getMessage());
+    }
+
+    private ResponseEntity<ErrorResponseDto> respond(HttpStatus status, String message, List<String> details) {
         return ResponseEntity.status(status).body(new ErrorResponseDto(message, details));
     }
 
@@ -121,8 +136,14 @@ public class GlobalExceptionHandler {
         return buildResponse(e, request, HttpStatus.UNAUTHORIZED, e.getMessage(), null);
     }
 
-    @ExceptionHandler({InvalidGoogleTokenException.class, TokenJwtInvalidException.class})
-    public ResponseEntity<ErrorResponseDto> handleInvalidToken(Exception e, HttpServletRequest request) {
+    @ExceptionHandler(TokenJwtInvalidException.class)
+    public ResponseEntity<ErrorResponseDto> handleInvalidJwt(TokenJwtInvalidException e, HttpServletRequest request) {
+        logger.debug("Path={} | Exception={}", request.getRequestURI(), e.getClass().getSimpleName());
+        return respond(HttpStatus.UNAUTHORIZED, e.getMessage(), null);
+    }
+
+    @ExceptionHandler(InvalidGoogleTokenException.class)
+    public ResponseEntity<ErrorResponseDto> handleInvalidGoogleToken(InvalidGoogleTokenException e, HttpServletRequest request) {
         return buildResponse(e, request, HttpStatus.UNAUTHORIZED, e.getMessage(), null);
     }
 
