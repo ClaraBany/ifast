@@ -1,26 +1,10 @@
 import { api } from "@shared/api";
 import type { IdResponse } from "@shared/types/common";
-import type { Neighborhoods } from "@shared/types/neighborhoods";
-import type { Weekday } from "@shared/types/weekdays";
+import type z from "zod";
+import type { rideOfferSchema } from "@ride-offer/offerTypes";
 import type { CreateRecurringOffer, RecurringOffer, RecurringOfferSummary } from "./recurringOfferTypes";
 
-export interface RecurringOfferFormData {
-  origin: Neighborhoods;
-  destination: Neighborhoods;
-  isRoundTrip: boolean;
-  departureTime: string;
-  returnTime?: string;
-  daysOfWeek: Weekday[];
-  dateLimit?: string;
-  vehicleId?: string;
-  plate?: string | null;
-  model: string;
-  color: string;
-  seatsCapacity: number;
-  description?: string;
-}
-
-function toCreateRecurringOffer(form: RecurringOfferFormData): CreateRecurringOffer {
+function toCreateRecurringOffer(form: z.infer<typeof rideOfferSchema>): CreateRecurringOffer {
   return {
     origin: form.origin,
     destination: form.destination,
@@ -46,7 +30,7 @@ export async function getAll(): Promise<RecurringOfferSummary[]> {
   return response.data;
 }
 
-export async function create(form: RecurringOfferFormData): Promise<IdResponse> {
+export async function create(form: z.infer<typeof rideOfferSchema>): Promise<IdResponse> {
   const response = await api.post<IdResponse>("/recurring-offers", toCreateRecurringOffer(form));
   return response.data;
 }
@@ -56,7 +40,7 @@ export async function get(offerId: number): Promise<RecurringOffer> {
   return response.data;
 }
 
-export async function update(offerId: number, form: RecurringOfferFormData): Promise<IdResponse> {
+export async function update(offerId: number, form: z.infer<typeof rideOfferSchema>): Promise<IdResponse> {
   const response = await api.put<IdResponse>(`/recurring-offers/${offerId}`, toCreateRecurringOffer(form));
   return response.data;
 }
