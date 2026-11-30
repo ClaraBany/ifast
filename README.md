@@ -1,4 +1,5 @@
 # IFast
+Acesse em: https://ifast-rides.tech/
 
 Site web *mobile-first* de caronas para alunos e servidores do IFNMG. Nele é possível **pedir** e **ofertar** caronas.
 
