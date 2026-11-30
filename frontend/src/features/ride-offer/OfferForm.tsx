@@ -48,6 +48,7 @@ export default function OfferForm({ recurring = false }: { recurring?: boolean }
   const requestDate = startParam?.slice(0, 10);
   const startTime = startParam?.slice(11, 16);
   const endTime = endParam?.slice(11, 16);
+  const startsRecurring = !isEdit && !requestId && searchParams.get("recurring") === "true";
 
   const {
     register,
@@ -65,7 +66,7 @@ export default function OfferForm({ recurring = false }: { recurring?: boolean }
       origin: isNeighborhood(originParam) ? originParam : (userAddress ?? undefined),
       destination: isNeighborhood(destinationParam) ? destinationParam : Neighborhoods.IFNMG,
       isRoundTrip: false,
-      isRecurring: !isEdit && !requestId && searchParams.get("recurring") === "true",
+      isRecurring: startsRecurring,
       daysOfWeek: [],
       date: requestDate ?? getMinDate(),
       seatsCapacity: 1,
@@ -103,14 +104,14 @@ export default function OfferForm({ recurring = false }: { recurring?: boolean }
   const isRoundTrip = useWatch({
     control,
     name: "isRoundTrip",
-    defaultValue: false,
   });
 
-  const isRecurring = useWatch({
+  const watchedIsRecurring = useWatch({
     control,
     name: "isRecurring",
-    defaultValue: false,
   });
+  const isRecurringLocked = recurring || startsRecurring;
+  const isRecurring = isRecurringLocked || watchedIsRecurring;
 
   const { data: offer, isLoading: isLoadingOffer } = useQuery({
     queryKey: ["ride-offers", id],
@@ -125,16 +126,16 @@ export default function OfferForm({ recurring = false }: { recurring?: boolean }
   });
 
   useEffect(() => {
-    if (offer) {
+    if (offer && !isLoadingVehicles) {
       reset(offerToForm(offer));
     }
-  }, [offer, reset]);
+  }, [offer, isLoadingVehicles, reset]);
 
   useEffect(() => {
-    if (recurringOffer) {
+    if (recurringOffer && !isLoadingVehicles) {
       reset(recurringOfferToForm(recurringOffer));
     }
-  }, [recurringOffer, reset]);
+  }, [recurringOffer, isLoadingVehicles, reset]);
 
   const {
     mutate: saveOffer,
@@ -176,7 +177,7 @@ export default function OfferForm({ recurring = false }: { recurring?: boolean }
         return;
       }
     }
-    saveOffer(data);
+    saveOffer({ ...data, isRecurring: isRecurringLocked || data.isRecurring });
   };
 
   const syncCounterpart = (other: "origin" | "destination") => (value: Neighborhoods | null) => {
@@ -192,7 +193,7 @@ export default function OfferForm({ recurring = false }: { recurring?: boolean }
     );
   }
 
-  const title = recurring ? "Editar Oferta Recorrente" : isEdit ? "Editar Oferta" : "Criar Oferta";
+  const title = recurring ? "Editar Recorrente" : isEdit ? "Editar Oferta" : "Criar Oferta";
   const savedRecurring = recurring || variables?.isRecurring;
   const successMessage = savedRecurring
     ? isEdit
@@ -432,7 +433,7 @@ export default function OfferForm({ recurring = false }: { recurring?: boolean }
             name="isRecurring"
             control={control}
             render={({ field }) =>
-              !isEdit && !requestId ? (
+              !isEdit && !requestId && !startsRecurring ? (
                 <div className="flex items-center gap-2.5 md:col-span-2">
                   <Switch.Root
                     id="isRecurring"
@@ -459,7 +460,12 @@ export default function OfferForm({ recurring = false }: { recurring?: boolean }
                   control={control}
                   render={({ field }) => {
                     return (
-                      <div className="flex gap-2" role="group" aria-label="Dias da semana">
+                      <div
+                        className="flex gap-2"
+                        role="group"
+                        aria-label="Dias da semana"
+                        aria-invalid={errors.daysOfWeek ? "true" : "false"}
+                      >
                         {workdays.map((value) => {
                           const isSelected = field.value?.includes(value) ?? false;
 
