@@ -1,17 +1,19 @@
 import { useAuthStore } from "@auth/authStore";
 import { Link, useParams } from "react-router";
-import { Car, LoaderCircle, Mail, MessageCircle, Phone, SquarePen, Users } from "lucide-react";
+import { Car, House, LoaderCircle, Mail, Phone, SquarePen, Users } from "lucide-react";
 import { Ripples } from "react-ripples-continued";
 import { getProfile } from "./userService";
 import { useQuery } from "@tanstack/react-query";
 import RetryError from "@shared/components/RetryError";
 import { PageHeader } from "@shared/components/navigation/PageHeader";
 import ProfilePicture from "@shared/components/ProfilePicture";
+import WhatsappLogo from "@assets/whatsapp-logo.svg";
+import { NeighborhoodsLabels } from "@shared/types/neighborhoods";
 
 export default function Profile() {
   const authUser = useAuthStore((state) => state.user);
   const { id } = useParams();
-  const isOwnProfile = String(authUser?.id) === id;
+  const isUser = authUser?.id == id;
 
   const {
     data: profile,
@@ -36,27 +38,22 @@ export default function Profile() {
     return <RetryError onRetry={refetch} isFetching={isFetching} />;
   }
 
-  const phoneDigits = profile.user.phoneNumber?.replace(/\D/g, "");
-  const whatsappUrl = phoneDigits
-    ? `https://wa.me/${phoneDigits.length === 11 ? `55${phoneDigits}` : phoneDigits}`
-    : undefined;
-
   return (
     <>
       <title>Perfil</title>
       <PageHeader title="Perfil">
-        {whatsappUrl && !isOwnProfile && (
+        {!isUser && profile.user.phoneNumber && (
           <a
-            href={whatsappUrl}
+            href={`https://wa.me/55${profile.user.phoneNumber.replace(/\D/g, "")}`}
             target="_blank"
-            rel="noreferrer"
-            className="flex-center size-9 rounded-full bg-[#25D366] text-white transition-colors hover:brightness-110"
-            aria-label="Conversar pelo WhatsApp"
+            rel="noopener noreferrer"
+            className="icon-btn"
           >
-            <MessageCircle size={22} />
+            <img src={WhatsappLogo} alt="Logo Whatsapp" className="size-6" />
+            <Ripples color="var(--ripple-dark)" />
           </a>
         )}
-        {isOwnProfile && (
+        {isUser && (
           <Link to="/profile/edit" className="icon-btn" aria-label="Editar perfil">
             <SquarePen className="text-secondary" size={24} />
             <Ripples color="var(--ripple-dark)" />
@@ -117,6 +114,16 @@ export default function Profile() {
               <p className="text-sm">
                 <span className="mr-1.5 font-semibold">Contato</span>
                 {profile.user.phoneNumber ?? "(não definido)"}
+              </p>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <div className="flex-center size-7 shrink-0 rounded-full bg-primary-selected text-primary">
+                <House size={15} />
+              </div>
+              <p className="text-sm">
+                <span className="mr-1.5 font-semibold">Endereço</span>
+                {profile.user.address ? NeighborhoodsLabels[profile.user.address] : "(não definido)"}
               </p>
             </div>
           </div>
