@@ -64,6 +64,13 @@ export default function Dashboard() {
     queryFn: () => getDashboard(filter),
   });
 
+  const { data: liveData } = useQuery({
+    queryKey: ["dashboard", "live"],
+    queryFn: () => getDashboard({}),
+    select: (d) => ({ openRequests: d.openRequests, openRides: d.openRides }),
+    staleTime: 60_000,
+  });
+
   function selectPreset(nextPreset: Exclude<DashboardPresetValue, typeof DashboardPreset.CUSTOM>) {
     setPreset(nextPreset);
     setFilter(nextPreset === DashboardPreset.ALL ? {} : getPresetFilter(nextPreset));
@@ -120,14 +127,14 @@ export default function Dashboard() {
           icon={<img src={RequestIcon} alt="" className="size-6 object-contain" />}
           color="pending"
           title="Pedidos Pendentes"
-          data={data?.openRequests}
+          data={liveData?.openRequests}
           sub="No momento"
         />
         <DashboardKPI
           icon={<img src={OfferIcon} alt="" className="size-6 object-contain" />}
           color="primary"
           title="Caronas Ativas"
-          data={data?.openRides}
+          data={liveData?.openRides}
           sub="No momento"
         />
       </section>
