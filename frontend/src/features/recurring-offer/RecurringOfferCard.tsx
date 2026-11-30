@@ -28,7 +28,7 @@ export default function RecurringOfferCard({ offer }: RecurringOfferCardProps) {
   });
 
   return (
-    <div className="card-container border-primary box-shadow">
+    <div className="card-container border-primary">
       <div className="card-badge bg-primary">
         <RefreshCcw className="size-5" />
       </div>
