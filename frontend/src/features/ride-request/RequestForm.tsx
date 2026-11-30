@@ -197,7 +197,11 @@ export default function RequestForm() {
         open={successOpen}
         onClose={() => {
           setSuccessOpen(false);
-          navigate(`/requests/${responseId?.id ?? id}`);
+          if (isEdit) {
+            navigate(-1);
+          } else {
+            navigate(`/requests/${responseId?.id}`, { replace: true });
+          }
         }}
       />
     </>

@@ -551,7 +551,11 @@ export default function OfferForm({ recurring = false }: { recurring?: boolean }
         open={successOpen}
         onClose={() => {
           setSuccessOpen(false);
-          navigate(savedRecurring ? "/recurring-offers" : `/offers/${responseId?.id}`, { replace: true });
+          if (isEdit) {
+            navigate(-1);
+          } else {
+            navigate(savedRecurring ? "/recurring-offers" : `/offers/${responseId?.id}`, { replace: true });
+          }
         }}
       />
     </>
