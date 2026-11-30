@@ -7,6 +7,7 @@ import RetryError from "@shared/components/RetryError";
 import { PageHeader } from "@shared/components/navigation/PageHeader";
 import RecurringOfferCard from "./RecurringOfferCard";
 import { getAll } from "./recurringOfferService";
+import { MAX_DAYS_AHEAD } from "@shared/constants";
 
 const RECURRING_OFFERS_INTRO_STORAGE_KEY = "ifast-recurring-offers-intro-dismissed";
 
@@ -60,7 +61,8 @@ export default function RecurringOffers() {
             </div>
             <Dialog.Description className="text-center text-pretty">
               Cria caronas automaticamente nos dias da semana que você escolher, até a data limite definida. As caronas
-              são geradas conforme a data se aproxima e aparecem em Ofertas como qualquer outra.
+              são geradas com até {MAX_DAYS_AHEAD} dias de antecedência, conforme a data se aproxima, e aparecem em
+              Ofertas como qualquer outra.
             </Dialog.Description>
             <label className="flex cursor-pointer items-center gap-2 text-sm">
               <input
