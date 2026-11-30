@@ -12,6 +12,7 @@ import { useNavigate } from "react-router";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { PageHeader } from "@shared/components/navigation/PageHeader";
 import SubmitButton from "@shared/components/form/SubmitButton";
+import VehicleColorSelect from "./VehicleColorSelect";
 
 export default function VehicleForm() {
   const { id } = useParams();
@@ -81,17 +82,7 @@ export default function VehicleForm() {
             {errors.model && <span>{errors.model.message}</span>}
           </div>
 
-          <div className="field">
-            <label htmlFor="color">Cor</label>
-            <input
-              {...register("color")}
-              aria-invalid={errors.color ? "true" : "false"}
-              type="text"
-              placeholder="Digite a cor do veículo"
-              id="color"
-            ></input>
-            {errors.color && <span>{errors.color.message}</span>}
-          </div>
+          <VehicleColorSelect control={control} name="color" label="Cor" placeholder="Escolha a cor" />
 
           <div className="field">
             <label htmlFor="plate">

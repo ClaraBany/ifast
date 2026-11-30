@@ -6,6 +6,7 @@ import { Link } from "react-router";
 import { DeleteModal } from "@shared/components/modals/DeleteModal";
 import { useState } from "react";
 import { Ripples } from "react-ripples-continued";
+import VehicleInfo from "./VehicleInfo";
 
 type VehicleCardProps = {
   vehicle: Vehicle;
@@ -24,31 +25,12 @@ export default function VehicleCard({ vehicle }: VehicleCardProps) {
   });
 
   return (
-    <div className="card-container border-neutral-dark">
-      <div className="card-badge bg-neutral-dark">
-        <Car className="h-6 w-6" />
-      </div>
-
+    <div className="card-container border-neutral-dark box-shadow">
       <Link
         to={`/vehicles/${vehicle.id}/edit`}
-        className="flex flex-1 flex-col items-start gap-2.5 after:absolute after:inset-0 after:content-['']"
+        className="flex min-w-0 flex-1 items-center after:absolute after:inset-0 after:content-['']"
       >
-        <p>
-          <strong>Modelo:</strong> {vehicle.model}
-        </p>
-        <p>
-          <strong>Cor:</strong> {vehicle.color}
-        </p>
-        {vehicle.plate && (
-          <p>
-            <strong>Placa:</strong> {vehicle.plate}
-          </p>
-        )}
-        {vehicle.capacity && (
-          <p>
-            <strong>Capacidade:</strong> {vehicle.capacity}
-          </p>
-        )}
+        <VehicleInfo vehicle={vehicle} />
       </Link>
 
       <button

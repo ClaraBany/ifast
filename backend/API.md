@@ -4,9 +4,10 @@ Referência dos endpoints implementados pelo backend Spring Boot.
 
 - **URL local:** `http://localhost:8080`
 - **Formato:** JSON (`Content-Type: application/json`)
-- **Autenticação:** todos os endpoints, exceto login e cadastro, exigem JWT no header `Authorization: Bearer <token>`.
+- **Autenticação:** login, cadastro e login com Google são públicos; os demais endpoints exigem JWT no header `Authorization: Bearer <token>`, exceto o health check público `GET /actuator/health`.
 - **Datas:** `LocalDateTime` usa ISO 8601 sem fuso horário, por exemplo `2026-11-10T08:30:00`. Datas de filtro usam `YYYY-MM-DD`.
 - Os nomes de propriedades JSON são *camelCase*. Valores de enums enviados em query strings e bodies devem usar os nomes em maiúsculas apresentados abaixo.
+ - Endpoints operacionais: `GET /actuator/health` é público e retorna o estado de saúde da aplicação.
 
 ## Autenticação
 
@@ -93,6 +94,41 @@ Use o valor de `token` como `Bearer` nas chamadas autenticadas.
 `ProfileResponseDto` contém `user`, `ridesAsDriverCount` e `ridesAsPassengerCount`.
 As contagens consideram apenas viagens concluídas: ofertas com status `COMPLETED` como motorista e bookings `ACCEPTED` associados a ofertas `COMPLETED` como passageiro. Itens cancelados não são contabilizados.
 
+## Dashboard
+
+| Método | Endpoint | Entrada | Retorno |
+|---|---|---|---|
+| `GET` | `/dashboard` | `startDate` e `endDate` opcionais | `200 DashboardDto` |
+
+O endpoint exige autenticação e o papel `ADMIN`; usuários sem esse papel recebem `403`.
+
+Os parâmetros de data usam `YYYY-MM-DD` e podem ser enviados separadamente. Quando ambos são informados, `startDate` deve ser igual ou anterior a `endDate`; as datas de início e fim são inclusivas.
+
+Exemplo: `/dashboard?startDate=2026-11-01&endDate=2026-11-30`.
+
+Resposta:
+
+```json
+{
+  "openRequests": 3,
+  "openRides": 8,
+  "registeredUsers": 25,
+  "completedRides": 14,
+  "cancelledRides": 2,
+  "ridesByNeighboors": [
+    { "label": "CENTRO", "count": 6 }
+  ],
+  "ridesByPeriod": [
+    { "label": "MORNING", "count": 4 }
+  ],
+  "ridesByWeekdays": [
+    { "label": "MONDAY", "count": 3 }
+  ]
+}
+```
+
+`openRequests` e `openRides` são totais atuais e não dependem do período. O período filtra usuários cadastrados, ofertas concluídas/canceladas e as listas de distribuição por bairro, turno e dia da semana. `ridesByNeighboors` é o nome exato do campo retornado pela API.
+
 ## Veículos
 
 | Método | Endpoint | Entrada | Retorno |
@@ -115,6 +151,37 @@ Corpo para criar ou atualizar:
 ```
 
 `model` e `color` são obrigatórios. `plate`, quando enviada, deve seguir o formato antigo `ABC1234` ou Mercosul `ABC1D23`. `capacity` é um inteiro. `id` é retornado no DTO de veículo, mas não é necessário no corpo.
+
+## Notificações
+
+| Método | Endpoint | Entrada | Retorno |
+|---|---|---|---|
+| `GET` | `/notifications` | `page` e `size` opcionais | `200 NotificationPageDto` |
+| `GET` | `/notifications/unread-count` | — | `200` com a quantidade não lida |
+| `PATCH` | `/notifications/{notificationId}/read` | `notificationId` | `204`, sem corpo |
+| `DELETE` | `/notifications/{notificationId}` | `notificationId` | `204`, sem corpo |
+
+`page` começa em `0` e tem padrão `0`; `size` tem padrão `20` e aceita de `1` a `50`. As notificações são ordenadas da mais recente para a mais antiga.
+
+Resposta de `GET /notifications`:
+
+```json
+{
+  "content": [
+    {
+      "id": 25,
+      "title": "Nova reserva",
+      "message": "Uma pessoa solicitou uma vaga na sua carona.",
+      "read": false,
+      "rideOfferId": 10,
+      "createdAt": "2026-11-10T08:30:00"
+    }
+  ],
+  "hasNext": true
+}
+```
+
+`GET /notifications/unread-count` retorna um número JSON, por exemplo `3`. Cada usuário só pode consultar, marcar como lida ou excluir as próprias notificações.
 
 ## Ofertas de carona
 
@@ -172,6 +239,54 @@ Corpo de criação/atualização:
 `RideOfferSummaryDto` tem os mesmos dados, exceto `vehicle` e `description`.
 
 Na listagem pessoal, `COMPLETED` inclui ofertas `COMPLETED` e `CANCELLED`; `OPEN` inclui os demais status.
+
+## Ofertas recorrentes
+
+| Método | Endpoint | Entrada | Retorno |
+|---|---|---|---|
+| `GET` | `/recurring-offers` | — | `200 RecurringOfferSummaryDto[]` |
+| `GET` | `/recurring-offers/{recurringOfferId}` | `recurringOfferId`: identificador da oferta recorrente | `200 RecurringOfferDto` |
+| `POST` | `/recurring-offers` | `CreateRecurringOfferDto` | `201 IdResponseDto` |
+| `PUT` | `/recurring-offers/{recurringOfferId}` | `recurringOfferId` e `CreateRecurringOfferDto` | `200 IdResponseDto` |
+| `DELETE` | `/recurring-offers/{recurringOfferId}` | `recurringOfferId` | `204`, sem corpo |
+
+As consultas e alterações são restritas às ofertas recorrentes do usuário autenticado.
+
+Corpo de criação/atualização:
+
+```json
+{
+  "vehicle": {
+    "model": "Hatch",
+    "color": "Prata",
+    "capacity": 4,
+    "plate": "ABC1D23"
+  },
+  "seatsCapacity": 3,
+  "origin": "CENTRO",
+  "destination": "SAO_PEDRO",
+  "departureTime": "08:30:00",
+  "isRoundTrip": false,
+  "returnTime": null,
+  "weekDays": ["MONDAY", "WEDNESDAY", "FRIDAY"],
+  "dateLimit": "2026-12-31",
+  "description": "Saída pelo portão principal"
+}
+```
+
+- `vehicle`, `seatsCapacity`, `origin`, `destination`, `departureTime`, `isRoundTrip`, `weekDays` e `dateLimit` são obrigatórios.
+- `seatsCapacity` deve ser de 1 a 4 e não pode ultrapassar a capacidade do veículo.
+- Origem e destino devem ser diferentes.
+- `weekDays` aceita apenas dias úteis: `MONDAY` a `FRIDAY`.
+- `dateLimit` não pode ser anterior à data atual.
+- Para ida e volta, `isRoundTrip` deve ser `true`, `returnTime` é obrigatório e deve ser posterior a `departureTime`.
+- `description` é opcional e aceita até 500 caracteres.
+
+Ao criar uma oferta recorrente, o backend gera imediatamente as próximas ofertas do período permitido. Depois, um agendamento diário gera novas ofertas para os dias selecionados até a data limite ou até o limite máximo de 7 dias futuros.
+
+`RecurringOfferSummaryDto` contém `id`, `origin`, `destination`, `departureTime`, `isRoundTrip`, `returnTime`, `seatsCapacity`, `weekDays` e `dateLimit`.
+
+`RecurringOfferDto` adiciona `vehicle`, `description`, `lastCreated`, `createdAt` e `updatedAt` ao resumo.
 
 ## Solicitações de carona
 
@@ -312,3 +427,4 @@ Outros enums:
 - `StatusOffer`: `AVAILABLE`, `FULL`, `CANCELLED`, `COMPLETED`.
 - `StatusRequest`: `PENDING`, `ACCEPTED`, `CANCELLED`.
 - `StatusBooking`: `PENDING`, `ACCEPTED`, `REJECTED`, `CANCELLED`.
+- `DayOfWeek` (dias da semana retornados pelo dashboard): `MONDAY`, `TUESDAY`, `WEDNESDAY`, `THURSDAY`, `FRIDAY`, `SATURDAY`, `SUNDAY`.
