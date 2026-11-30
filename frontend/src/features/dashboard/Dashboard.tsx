@@ -11,11 +11,11 @@ import {
   DashboardPreset,
   dashboardCustomFilterSchema,
   dashboardPresetLabels,
-  dashboardWeekdayLabels,
   type DashboardCustomFilter,
   type DashboardFilter,
   type DashboardPreset as DashboardPresetValue,
 } from "./dashboardTypes";
+import { weekdays, weekdayLabels } from "@shared/types/weekdays";
 import DashboardKPI from "./DashboardKPI";
 import { Period, periodLabels } from "@shared/types/filter";
 import { PageHeader } from "@shared/components/navigation/PageHeader";
@@ -101,11 +101,11 @@ export default function Dashboard() {
 
   const neighborhoodChartHeight = Math.max(neighborhoodData.length * 40 + 50, 256);
 
-  const weekdayData = Object.entries(dashboardWeekdayLabels).map(([weekday, label]) => {
+  const weekdayData = weekdays.map((weekday) => {
     const point = data?.ridesByWeekdays.find((item) => item.label === weekday);
 
     return {
-      label,
+      label: weekdayLabels[weekday],
       count: point?.count ?? 0,
     };
   });
@@ -257,12 +257,7 @@ export default function Dashboard() {
                     <BarChart data={neighborhoodData} layout="vertical">
                       <CartesianGrid strokeDasharray="3 3" />
                       <XAxis type="number" allowDecimals={false} />
-                      <YAxis
-                        type="category"
-                        dataKey="label"
-                        width={90}
-                        interval={0}
-                      />
+                      <YAxis type="category" dataKey="label" width={90} interval={0} />
                       <Tooltip />
                       <Bar
                         dataKey="count"
@@ -283,11 +278,7 @@ export default function Dashboard() {
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={weekdayData}>
                       <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis
-                        dataKey="label"
-                        interval={0}
-                        padding={{ left: 20, right: 20 }}
-                      />
+                      <XAxis dataKey="label" interval={0} padding={{ left: 20, right: 20 }} />
                       <YAxis allowDecimals={false} width={20} />
                       <Tooltip />
                       <Line

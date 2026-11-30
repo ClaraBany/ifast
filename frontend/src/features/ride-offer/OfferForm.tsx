@@ -17,13 +17,20 @@ import { useAuthStore } from "@auth/authStore";
 import NeighborhoodCombobox from "@shared/components/form/NeighborhoodCombobox";
 import { Listbox, ListboxButton, ListboxOption, ListboxOptions } from "@headlessui/react";
 import { getCounterpart, Neighborhoods } from "@shared/types/neighborhoods";
+import { weekdayLabels, workdays } from "@shared/types/weekdays";
 import { getMaxDate, getMinDate } from "@shared/utils/dateLimits";
 import { createForRequest } from "@ride-booking/bookingService";
+import {
+  create as createRecurring,
+  get as getRecurring,
+  update as updateRecurring,
+} from "@recurring-offer/recurringOfferService";
+import { recurringOfferToForm } from "@recurring-offer/recurringOfferTypes";
 
 const isNeighborhood = (value: string | null): value is Neighborhoods =>
   Object.values(Neighborhoods).includes(value as Neighborhoods);
 
-export default function OfferForm() {
+export default function OfferForm({ recurring = false }: { recurring?: boolean }) {
   const { id } = useParams();
   const isEdit = Boolean(id);
   const [successOpen, setSuccessOpen] = useState(false);
@@ -41,6 +48,7 @@ export default function OfferForm() {
   const requestDate = startParam?.slice(0, 10);
   const startTime = startParam?.slice(11, 16);
   const endTime = endParam?.slice(11, 16);
+  const startsRecurring = !isEdit && !requestId && searchParams.get("recurring") === "true";
 
   const {
     register,
@@ -58,6 +66,8 @@ export default function OfferForm() {
       origin: isNeighborhood(originParam) ? originParam : (userAddress ?? undefined),
       destination: isNeighborhood(destinationParam) ? destinationParam : Neighborhoods.IFNMG,
       isRoundTrip: false,
+      isRecurring: startsRecurring,
+      daysOfWeek: [],
       date: requestDate ?? getMinDate(),
       seatsCapacity: 1,
     },
@@ -94,29 +104,53 @@ export default function OfferForm() {
   const isRoundTrip = useWatch({
     control,
     name: "isRoundTrip",
-    defaultValue: false,
   });
+
+  const watchedIsRecurring = useWatch({
+    control,
+    name: "isRecurring",
+  });
+  const isRecurringLocked = recurring || startsRecurring;
+  const isRecurring = isRecurringLocked || watchedIsRecurring;
 
   const { data: offer, isLoading: isLoadingOffer } = useQuery({
     queryKey: ["ride-offers", id],
     queryFn: () => get(Number(id)),
-    enabled: isEdit,
+    enabled: isEdit && !recurring,
+  });
+
+  const { data: recurringOffer, isLoading: isLoadingRecurringOffer } = useQuery({
+    queryKey: ["recurring-offers", Number(id)],
+    queryFn: () => getRecurring(Number(id)),
+    enabled: isEdit && recurring,
   });
 
   useEffect(() => {
-    if (offer) {
+    if (offer && !isLoadingVehicles) {
       reset(offerToForm(offer));
     }
-  }, [offer, reset]);
+  }, [offer, isLoadingVehicles, reset]);
+
+  useEffect(() => {
+    if (recurringOffer && !isLoadingVehicles) {
+      reset(recurringOfferToForm(recurringOffer));
+    }
+  }, [recurringOffer, isLoadingVehicles, reset]);
 
   const {
     mutate: saveOffer,
     isPending: isSubmitting,
     data: responseId,
+    variables,
   } = useMutation({
-    mutationFn: (data: z.infer<typeof rideOfferSchema>) => (isEdit ? update(Number(id), data) : create(data)),
-    onSuccess: async (created) => {
-      if (requestId) {
+    mutationFn: (data: z.infer<typeof rideOfferSchema>) => {
+      if (isEdit) return recurring ? updateRecurring(Number(id), data) : update(Number(id), data);
+      return data.isRecurring ? createRecurring(data) : create(data);
+    },
+    onSuccess: async (created, data) => {
+      if (data.isRecurring) {
+        queryClient.invalidateQueries({ queryKey: ["recurring-offers"] });
+      } else if (requestId) {
         await createForRequest(requestId, { rideOfferId: created.id });
         queryClient.invalidateQueries({ queryKey: ["ride-requests", requestId, "bookings"] });
         queryClient.invalidateQueries({ queryKey: ["ride-offers", Number(created.id), "bookings"] });
@@ -143,7 +177,7 @@ export default function OfferForm() {
         return;
       }
     }
-    saveOffer(data);
+    saveOffer({ ...data, isRecurring: isRecurringLocked || data.isRecurring });
   };
 
   const syncCounterpart = (other: "origin" | "destination") => (value: Neighborhoods | null) => {
@@ -151,7 +185,7 @@ export default function OfferForm() {
     setValue(other, getCounterpart(value, userAddress) as Neighborhoods, { shouldValidate: !!errors[other] });
   };
 
-  if ((isEdit && isLoadingOffer) || isLoadingVehicles) {
+  if ((isEdit && (isLoadingOffer || isLoadingRecurringOffer)) || isLoadingVehicles) {
     return (
       <div className="flex-center flex-1">
         <LoaderCircle className="animate-spin text-primary" size={40} />
@@ -159,10 +193,20 @@ export default function OfferForm() {
     );
   }
 
+  const title = recurring ? "Editar Recorrente" : isEdit ? "Editar Oferta" : "Criar Oferta";
+  const savedRecurring = recurring || variables?.isRecurring;
+  const successMessage = savedRecurring
+    ? isEdit
+      ? "Oferta recorrente atualizada com sucesso!"
+      : "Oferta recorrente criada com sucesso!"
+    : isEdit
+      ? "Oferta atualizada com sucesso!"
+      : "Oferta criada com sucesso!";
+
   return (
     <>
-      <title>{isEdit ? "Editar Oferta" : "Criar Oferta"}</title>
-      <PageHeader title={isEdit ? "Editar Oferta" : "Criar Oferta"} />
+      <title>{title}</title>
+      <PageHeader title={title} />
 
       <form className="flex-column flex-1 gap-4" onSubmit={handleSubmit(onSubmit)}>
         <section className="form-fields">
@@ -181,7 +225,7 @@ export default function OfferForm() {
             onValueChange={syncCounterpart("origin")}
           />
 
-          {!isEdit && !requestId && (
+          {(!isEdit || recurring) && !requestId && (
             <Controller
               name="isRoundTrip"
               control={control}
@@ -201,20 +245,22 @@ export default function OfferForm() {
             />
           )}
 
-          <div className="field">
-            <label htmlFor="date">Data</label>
-            <input
-              {...register("date")}
-              aria-invalid={errors.date ? "true" : "false"}
-              type="date"
-              id="date"
-              className="read-only:cursor-not-allowed read-only:opacity-60"
-              readOnly={!!requestDate}
-              min={requestDate ?? getMinDate()}
-              max={requestDate ?? getMaxDate()}
-            ></input>
-            {errors.date && <span>{errors.date.message}</span>}
-          </div>
+          {!isRecurring && (
+            <div className="field">
+              <label htmlFor="date">Data</label>
+              <input
+                {...register("date")}
+                aria-invalid={errors.date ? "true" : "false"}
+                type="date"
+                id="date"
+                className="read-only:cursor-not-allowed read-only:opacity-60"
+                readOnly={!!requestDate}
+                min={requestDate ?? getMinDate()}
+                max={requestDate ?? getMaxDate()}
+              ></input>
+              {errors.date && <span>{errors.date.message}</span>}
+            </div>
+          )}
 
           <div className="flex gap-4">
             <div className="field w-full">
@@ -382,16 +428,97 @@ export default function OfferForm() {
             />
             {errors.description && <span>{errors.description.message}</span>}
           </div>
+
+          <Controller
+            name="isRecurring"
+            control={control}
+            render={({ field }) =>
+              !isEdit && !requestId && !startsRecurring ? (
+                <div className="flex items-center gap-2.5 md:col-span-2">
+                  <Switch.Root
+                    id="isRecurring"
+                    className="switch-root"
+                    checked={field.value}
+                    onCheckedChange={field.onChange}
+                  >
+                    <Switch.Thumb className="switch-thumb" />
+                  </Switch.Root>
+                  <label htmlFor="isRecurring">Oferta Recorrente</label>
+                </div>
+              ) : (
+                <></>
+              )
+            }
+          />
+
+          {isRecurring && (
+            <>
+              <div className="field">
+                <label>Dias da semana</label>
+                <Controller
+                  name="daysOfWeek"
+                  control={control}
+                  render={({ field }) => {
+                    return (
+                      <div
+                        className="flex gap-2"
+                        role="group"
+                        aria-label="Dias da semana"
+                        aria-invalid={errors.daysOfWeek ? "true" : "false"}
+                      >
+                        {workdays.map((value) => {
+                          const isSelected = field.value?.includes(value) ?? false;
+
+                          return (
+                            <button
+                              key={value}
+                              type="button"
+                              aria-pressed={isSelected}
+                              onClick={() =>
+                                field.onChange(
+                                  isSelected
+                                    ? field.value?.filter((day) => day !== value)
+                                    : [...(field.value ?? []), value],
+                                )
+                              }
+                              className={`min-h-12.5 w-full rounded-lg px-3 text-sm cursor-pointer text-slate-900 transition-all ${
+                                isSelected ? "bg-primary-selected box-shadow" : "bg-neutral-light"
+                              }`}
+                            >
+                              {weekdayLabels[value]}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    );
+                  }}
+                />
+                {errors.daysOfWeek && <span>{errors.daysOfWeek.message}</span>}
+              </div>
+
+              <div className="field">
+                <label htmlFor="dateLimit">Gerar ofertas até</label>
+                <input
+                  {...register("dateLimit")}
+                  id="dateLimit"
+                  type="date"
+                  min={getMinDate()}
+                  aria-invalid={errors.dateLimit ? "true" : "false"}
+                />
+                {errors.dateLimit && <span>{errors.dateLimit.message}</span>}
+              </div>
+            </>
+          )}
         </section>
 
         <SubmitButton isSubmitting={isSubmitting} text={isEdit ? "Salvar Oferta" : "Criar Oferta"} />
       </form>
       <SuccessModal
-        message={isEdit ? "Oferta atualizada com sucesso!" : "Oferta criada com sucesso!"}
+        message={successMessage}
         open={successOpen}
         onClose={() => {
           setSuccessOpen(false);
-          navigate(`/offers/${responseId?.id}`, { replace: true });
+          navigate(savedRecurring ? "/recurring-offers" : `/offers/${responseId?.id}`, { replace: true });
         }}
       />
     </>
