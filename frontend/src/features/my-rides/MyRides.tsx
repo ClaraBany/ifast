@@ -98,7 +98,7 @@ export default function MyRides() {
             ) : (
               <>
                 {myOffers.length === 0 ? (
-                  <p className="no-content>Não encontramos nenhuma oferta sua.</p>
+                  <p className="no-content">Não encontramos nenhuma oferta sua.</p>
                 ) : (
                   <>
                     {offersNeedingAction.length > 0 && (
@@ -152,7 +152,7 @@ export default function MyRides() {
             ) : (
               <>
                 {myBookings.length === 0 && myRequests.length === 0 ? (
-                  <p className="no-content>
+                  <p className="no-content">
                     Você não possui nenhuma carona como passageiro.
                   </p>
                 ) : (

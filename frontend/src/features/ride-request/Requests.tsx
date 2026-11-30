@@ -56,7 +56,7 @@ export default function Requests() {
       ) : (
         <div className="mb-16 cards-grid">
           {requests.length === 0 ? (
-            <p className="no-content>
+            <p className="no-content">
               Não encontramos nenhum pedido. {hasFilters ? "Tente remover os filtros" : "Volte mais tarde"}
             </p>
           ) : (

@@ -40,7 +40,7 @@ export default function History() {
 
       <div className="cards-grid">
         {history.length === 0 ? (
-          <p className="no-content>
+          <p className="no-content">
             Você ainda não tem ofertas concluídas. Quando tiver, elas serão exibidas nesta página.
           </p>
         ) : (

@@ -53,7 +53,7 @@ export default function Notifications() {
         <>
           <div className="cards-grid">
             {notifications.length === 0 ? (
-              <p className="no-content>Não encontramos nenhuma notificação.</p>
+              <p className="no-content">Não encontramos nenhuma notificação.</p>
             ) : (
               notifications.map((notification) => (
                 <NotificationCard key={notification.id} notification={notification} />

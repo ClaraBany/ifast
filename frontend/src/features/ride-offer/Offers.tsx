@@ -50,7 +50,7 @@ export default function Offers() {
       ) : (
         <div className="mb-16 cards-grid">
           {offers.length === 0 ? (
-            <p className="no-content>
+            <p className="no-content">
               Não encontramos nenhuma oferta. {hasFilters ? "Tente remover os filtros" : "Por favor volte mais tarde"}
             </p>
           ) : (
