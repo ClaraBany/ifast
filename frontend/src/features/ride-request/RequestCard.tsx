@@ -23,7 +23,7 @@ export default function RequestCard({ request }: RequestCardProps) {
   const style = {
     bg: needsAction || !isRequester ? "bg-tertiary" : "bg-neutral-dark",
     border: needsAction || !isRequester ? "border-tertiary" : "border-neutral-dark",
-    card: needsAction ? "bg-tertiary/10" : "",
+    card: needsAction ? "bg-[color-mix(in_oklab,var(--color-tertiary)_10%,white)]" : "",
   };
 
   return (
