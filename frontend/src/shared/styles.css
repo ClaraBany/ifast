@@ -127,6 +127,14 @@
     @apply invisible size-4 text-primary group-data-selected:visible;
   }
 
+  .cards-grid {
+    @apply grid grid-cols-1 gap-4 md:grid-cols-2;
+
+    .no-content {
+      @apply text-pretty text-neutral-dark md:col-span-2;
+    }
+  }
+
   .card-container {
     @apply relative flex cursor-pointer justify-between rounded-2xl border bg-white px-5 py-2.5 transition-all hover:box-shadow;
   }

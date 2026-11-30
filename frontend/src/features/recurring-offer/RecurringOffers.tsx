@@ -54,7 +54,7 @@ export default function RecurringOffers() {
                       <h3>Ativas</h3>
                     </div>
                   )}
-                  <div className="grid grid-cols-1 gap-7.5 md:grid-cols-2">
+                  <div className="cards-grid">
                     {activeOffers.map((offer) => (
                       <RecurringOfferCard key={offer.id} offer={offer} isExpired={false} />
                     ))}
@@ -68,7 +68,7 @@ export default function RecurringOffers() {
                     <CalendarX className="text-neutral-dark" />
                     <h3>Expiradas</h3>
                   </div>
-                  <div className="grid grid-cols-1 gap-7.5 md:grid-cols-2">
+                  <div className="cards-grid">
                     {expiredOffers.map((offer) => (
                       <RecurringOfferCard key={offer.id} offer={offer} isExpired={true} />
                     ))}

@@ -312,7 +312,7 @@ export default function OfferDetails() {
               <p className="text-neutral-dark">Nenhuma solicitação até o momento.</p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
+            <div className="cards-grid">
               {pendingBookings.map((booking) => (
                 <BookingOfferCard key={booking.id} booking={booking} />
               ))}

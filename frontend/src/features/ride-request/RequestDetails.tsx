@@ -151,7 +151,7 @@ export default function RequestDetails() {
               <p className="text-neutral-dark">Nenhuma oferta de carona até o momento.</p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
+            <div className="cards-grid">
               {bookingOffers.map((booking) => (
                 <BookingRequestCard key={booking.id} booking={booking} />
               ))}
@@ -178,7 +178,7 @@ export default function RequestDetails() {
             <p className="text-neutral-dark">Ainda não há ofertas compatíveis com este pedido.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
+          <div className="cards-grid">
             {compatibleOffers.map((offer) => (
               <OfferCard key={offer.id} offer={offer} />
             ))}
