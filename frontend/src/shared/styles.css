@@ -81,6 +81,11 @@
     @apply focus:outline-2 focus:outline-primary-selected aria-invalid:ring-2 aria-invalid:ring-danger focus:aria-invalid:outline-4 focus:aria-invalid:outline-danger/40;
   }
 
+  input[type="date"],
+  input[type="time"] {
+    @apply pointer-coarse:appearance-none;
+  }
+
   select option {
     @apply text-slate-900;
   }
@@ -103,6 +108,10 @@
     span {
       @apply text-sm text-pretty;
     }
+  }
+
+  .placeholder-time-date {
+    @apply pointer-events-none absolute top-1/2 left-4.75 hidden -translate-y-1/2 text-neutral-dark pointer-coarse:block;
   }
 
   .dropdown-options {

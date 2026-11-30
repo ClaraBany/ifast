@@ -73,6 +73,11 @@ export default function OfferForm({ recurring = false }: { recurring?: boolean }
     },
   });
 
+  const date = useWatch({ control, name: "date" });
+  const dateLimit = useWatch({ control, name: "date" });
+  const departureTime = useWatch({ control, name: "departureTime" });
+  const returnTime = useWatch({ control, name: "returnTime" });
+
   const { data: vehicles = [], isLoading: isLoadingVehicles } = useQuery({
     queryKey: ["vehicles"],
     queryFn: getVehicles,
@@ -248,16 +253,23 @@ export default function OfferForm({ recurring = false }: { recurring?: boolean }
           {!isRecurring && (
             <div className="field">
               <label htmlFor="date">Data</label>
-              <input
-                {...register("date")}
-                aria-invalid={errors.date ? "true" : "false"}
-                type="date"
-                id="date"
-                className="read-only:cursor-not-allowed read-only:opacity-60"
-                readOnly={!!requestDate}
-                min={requestDate ?? getMinDate()}
-                max={requestDate ?? getMaxDate()}
-              ></input>
+              <div className="relative">
+                <input
+                  {...register("date")}
+                  aria-invalid={errors.date ? "true" : "false"}
+                  type="date"
+                  id="date"
+                  className="read-only:cursor-not-allowed read-only:opacity-60"
+                  readOnly={!!requestDate}
+                  min={requestDate ?? getMinDate()}
+                  max={requestDate ?? getMaxDate()}
+                ></input>
+                {!date && (
+                  <span aria-hidden="true" className="placeholder-time-date">
+                    dd/mm/aaaa
+                  </span>
+                )}
+              </div>
               {errors.date && <span>{errors.date.message}</span>}
             </div>
           )}
@@ -265,23 +277,37 @@ export default function OfferForm({ recurring = false }: { recurring?: boolean }
           <div className="flex gap-4">
             <div className="field w-full">
               <label htmlFor="departureTime">Horário de Ida</label>
-              <input
-                {...register("departureTime")}
-                aria-invalid={errors.departureTime ? "true" : "false"}
-                type="time"
-                id="departureTime"
-              ></input>
+              <div className="relative">
+                <input
+                  {...register("departureTime")}
+                  aria-invalid={errors.departureTime ? "true" : "false"}
+                  type="time"
+                  id="departureTime"
+                />
+                {!departureTime && (
+                  <span aria-hidden="true" className="placeholder-time-date">
+                    HH:mm
+                  </span>
+                )}
+              </div>
               {errors.departureTime && <span>{errors.departureTime.message}</span>}
             </div>
             {isRoundTrip && (
               <div className="field w-full">
                 <label htmlFor="returnTime">Horário de Volta</label>
-                <input
-                  {...register("returnTime")}
-                  aria-invalid={errors.returnTime ? "true" : "false"}
-                  type="time"
-                  id="returnTime"
-                ></input>
+                <div className="relative">
+                  <input
+                    {...register("returnTime")}
+                    aria-invalid={errors.returnTime ? "true" : "false"}
+                    type="time"
+                    id="returnTime"
+                  ></input>
+                  {!returnTime && (
+                    <span aria-hidden="true" className="placeholder-time-date">
+                      HH:mm
+                    </span>
+                  )}
+                </div>
                 {errors.returnTime && <span>{errors.returnTime.message}</span>}
               </div>
             )}
@@ -481,7 +507,7 @@ export default function OfferForm({ recurring = false }: { recurring?: boolean }
                                     : [...(field.value ?? []), value],
                                 )
                               }
-                              className={`min-h-12.5 w-full rounded-lg px-3 text-sm cursor-pointer text-slate-900 transition-all ${
+                              className={`min-h-12.5 w-full cursor-pointer rounded-lg px-3 text-sm text-slate-900 transition-all ${
                                 isSelected ? "bg-primary-selected box-shadow" : "bg-neutral-light"
                               }`}
                             >
@@ -498,13 +524,20 @@ export default function OfferForm({ recurring = false }: { recurring?: boolean }
 
               <div className="field">
                 <label htmlFor="dateLimit">Gerar ofertas até</label>
-                <input
-                  {...register("dateLimit")}
-                  id="dateLimit"
-                  type="date"
-                  min={getMinDate()}
-                  aria-invalid={errors.dateLimit ? "true" : "false"}
-                />
+                <div className="relative">
+                  <input
+                    {...register("dateLimit")}
+                    id="dateLimit"
+                    type="date"
+                    min={getMinDate()}
+                    aria-invalid={errors.dateLimit ? "true" : "false"}
+                  />
+                  {!dateLimit && (
+                    <span aria-hidden="true" className="placeholder-time-date">
+                      dd/mm/aaaa
+                    </span>
+                  )}
+                </div>
                 {errors.dateLimit && <span>{errors.dateLimit.message}</span>}
               </div>
             </>
