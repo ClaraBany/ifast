@@ -35,9 +35,9 @@ export default function Vehicles() {
       <title>Veículos</title>
       <PageHeader title="Meus veículos" />
 
-      <div className="mb-16 grid grid-cols-1 gap-7.5 md:grid-cols-2">
+      <div className="mb-16 cards-grid">
         {vehicles.length === 0 ? (
-          <p className="text-neutral-dark">Você ainda não tem nenhum veículo cadastrado.</p>
+          <p className="no-content">Você ainda não tem nenhum veículo cadastrado.</p>
         ) : (
           vehicles.map((vehicle) => <VehicleCard key={vehicle.id} vehicle={vehicle} />)
         )}

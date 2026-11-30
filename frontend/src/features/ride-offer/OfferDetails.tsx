@@ -15,6 +15,7 @@ import { SuccessModal } from "@shared/components/modals/SucessModal";
 import { NeighborhoodsLabels } from "@shared/types/neighborhoods";
 import { getByOffer, cancel as cancelBooking, createForOffer, accept, reject } from "@ride-booking/bookingService";
 import BookingOfferCard from "@ride-booking/BookingOfferCard";
+import ShareLink from "@shared/components/ShareLink";
 import VehicleInfo from "@vehicle/VehicleInfo";
 
 type OfferAction = {
@@ -197,6 +198,7 @@ export default function OfferDetails() {
     <>
       <title>Detalhes Carona</title>
       <PageHeader title="Detalhes">
+        {isOpen && <ShareLink />}
         {isDriver && isOpen && (
           <>
             <Link to={`/offers/${offer.id}/edit`} className="icon-btn">
@@ -295,7 +297,7 @@ export default function OfferDetails() {
               <p className="text-neutral-dark">Nenhuma solicitação até o momento.</p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
+            <div className="cards-grid">
               {pendingBookings.map((booking) => (
                 <BookingOfferCard key={booking.id} booking={booking} />
               ))}

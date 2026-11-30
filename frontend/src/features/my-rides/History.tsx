@@ -38,9 +38,9 @@ export default function History() {
       <title>Histórico de Caronas</title>
       <PageHeader title="Histórico de Caronas" />
 
-      <div className="grid grid-cols-1 gap-7.5 md:grid-cols-2">
+      <div className="cards-grid">
         {history.length === 0 ? (
-          <p className="text-pretty text-neutral-dark md:col-span-2">
+          <p className="no-content">
             Você ainda não tem ofertas concluídas. Quando tiver, elas serão exibidas nesta página.
           </p>
         ) : (

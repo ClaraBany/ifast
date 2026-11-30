@@ -53,7 +53,7 @@ export default function OfferCard({ offer, style, onSelect, disabled }: OfferCar
 
   return (
     <div
-      className={`card-container ${status.border} ${needsAction ? "bg-primary/10" : ""} ${disabled ? "opacity-60" : ""}`}
+      className={`card-container ${status.border} ${needsAction ? "bg-[color-mix(in_oklab,var(--color-primary)_10%,white)]" : ""} ${disabled ? "opacity-60" : ""}`}
     >
       <div className={`card-badge ${status.bg}`}>
         <img src={OfferIcon} className="size-6" alt="icone oferta" />

@@ -98,7 +98,7 @@ export default function MyRides() {
             ) : (
               <>
                 {myOffers.length === 0 ? (
-                  <p className="text-pretty text-neutral-dark md:col-span-2">Não encontramos nenhuma oferta sua.</p>
+                  <p className="no-content">Não encontramos nenhuma oferta sua.</p>
                 ) : (
                   <>
                     {offersNeedingAction.length > 0 && (
@@ -107,7 +107,7 @@ export default function MyRides() {
                           <BellRing className="text-primary" />
                           <h3>Ação Necessária</h3>
                         </div>
-                        <div className="grid grid-cols-1 gap-7.5 md:grid-cols-2">
+                        <div className="cards-grid">
                           {offersNeedingAction.map((offer) => (
                             <OfferCard key={offer.id} offer={offer} />
                           ))}
@@ -123,7 +123,7 @@ export default function MyRides() {
                             <h3>Confirmadas</h3>
                           </div>
                         )}
-                        <div className="grid grid-cols-1 gap-7.5 md:grid-cols-2">
+                        <div className="cards-grid">
                           {otherOffers.map((offer) => (
                             <OfferCard key={offer.id} offer={offer} />
                           ))}
@@ -152,7 +152,7 @@ export default function MyRides() {
             ) : (
               <>
                 {myBookings.length === 0 && myRequests.length === 0 ? (
-                  <p className="text-pretty text-neutral-dark md:col-span-2">
+                  <p className="no-content">
                     Você não possui nenhuma carona como passageiro.
                   </p>
                 ) : (
@@ -163,7 +163,7 @@ export default function MyRides() {
                           <BellRing className="text-tertiary" />
                           <h3>Ação Necessária</h3>
                         </div>
-                        <div className="grid grid-cols-1 gap-7.5 md:grid-cols-2">
+                        <div className="cards-grid">
                           {requestsNeedingAction.map((request) => (
                             <RequestCard key={request.id} request={request} />
                           ))}
@@ -178,7 +178,7 @@ export default function MyRides() {
                           <h3>Confirmadas</h3>
                         </div>
 
-                        <div className="grid grid-cols-1 gap-7.5 md:grid-cols-2">
+                        <div className="cards-grid">
                           {acceptedBookings.map((booking) => (
                             <OfferCard key={booking.id} offer={booking.rideOffer} style="ACCEPTED" />
                           ))}
@@ -193,7 +193,7 @@ export default function MyRides() {
                           <h3>Em Espera</h3>
                         </div>
 
-                        <div className="grid grid-cols-1 gap-7.5 md:grid-cols-2">
+                        <div className="cards-grid">
                           {pendingBookings.map((booking) => (
                             <OfferCard key={booking.id} offer={booking.rideOffer} style="PENDING" />
                           ))}

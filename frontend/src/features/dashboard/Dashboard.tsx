@@ -169,25 +169,39 @@ export default function Dashboard() {
             <form className="w-full rounded-xl bg-neutral-light/60 p-3" onSubmit={handleSubmit(applyCustomPeriod)}>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div className="field">
-                  <input
-                    {...register("startDate")}
-                    id="dashboard-start-date"
-                    type="date"
-                    max={endDate || undefined}
-                    className="bg-white"
-                    aria-invalid={errors.startDate ? "true" : "false"}
-                  />
+                  <div className="relative">
+                    <input
+                      {...register("startDate")}
+                      id="dashboard-start-date"
+                      type="date"
+                      max={endDate || undefined}
+                      className="bg-white"
+                      aria-invalid={errors.startDate ? "true" : "false"}
+                    />
+                    {!startDate && (
+                      <span aria-hidden="true" className="placeholder-time-date">
+                        dd/mm/aaaa
+                      </span>
+                    )}
+                  </div>
                   {errors.startDate && <span>{errors.startDate.message}</span>}
                 </div>
                 <div className="field">
-                  <input
-                    {...register("endDate")}
-                    id="dashboard-end-date"
-                    type="date"
-                    min={startDate || undefined}
-                    className="bg-white"
-                    aria-invalid={errors.endDate ? "true" : "false"}
-                  />
+                  <div className="relative">
+                    <input
+                      {...register("endDate")}
+                      id="dashboard-end-date"
+                      type="date"
+                      min={startDate || undefined}
+                      className="bg-white"
+                      aria-invalid={errors.endDate ? "true" : "false"}
+                    />
+                    {!endDate && (
+                      <span aria-hidden="true" className="placeholder-time-date">
+                        dd/mm/aaaa
+                      </span>
+                    )}
+                  </div>
                   {errors.endDate && <span>{errors.endDate.message}</span>}
                 </div>
               </div>
