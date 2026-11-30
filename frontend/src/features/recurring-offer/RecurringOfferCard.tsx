@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { NeighborhoodsLabels } from "@shared/types/neighborhoods";
 import { weekdayLabels } from "@shared/types/weekdays";
+import { formatDepartureDateTime } from "@shared/utils/formatDateTime";
 import { DeleteModal } from "@shared/components/modals/DeleteModal";
 import { type RecurringOfferSummary } from "./recurringOfferTypes";
 import { del } from "./recurringOfferService";
@@ -16,7 +17,7 @@ type RecurringOfferCardProps = {
 export default function RecurringOfferCard({ offer }: RecurringOfferCardProps) {
   const [deleteOpen, setDeleteOpen] = useState(false);
   const weekdayNames = offer.weekDays.map((day) => weekdayLabels[day]);
-  const [year, month, day] = offer.dateLimit.split("-");
+  const { fullDate: dateLimit } = formatDepartureDateTime(offer.dateLimit);
   const queryClient = useQueryClient();
 
   const { mutate: deleteOffer, isPending } = useMutation({
@@ -59,7 +60,7 @@ export default function RecurringOfferCard({ offer }: RecurringOfferCardProps) {
 
           <div className="flex-center gap-2">
             <Calendar size={15} />
-            <p>Até: {`${day}/${month}/${year}`}</p>
+            <p>Até: {dateLimit}</p>
           </div>
         </div>
       </Link>
