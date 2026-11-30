@@ -79,7 +79,9 @@ export default function RecurringOfferCard({ offer }: RecurringOfferCardProps) {
       <DeleteModal
         open={deleteOpen}
         title="Excluir Oferta Recorrente"
-        message="Tem certeza que deseja excluir essa oferta recorrente?"
+        message={
+          "Tem certeza que deseja excluir essa oferta recorrente?\n As ofertas que já foram criadas não serão alteradas."
+        }
         isLoading={isPending}
         onConfirm={() => deleteOffer(offer.id)}
         onCancel={() => setDeleteOpen(false)}
