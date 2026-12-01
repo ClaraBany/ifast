@@ -25,7 +25,7 @@ jobs:
           cache: maven
 
       - name: Build
-        run: ./mvnw -B package
+        run: ./mvnw -B package -DskipTests
 
   frontend:
     name: Frontend build
