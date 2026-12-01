@@ -3,6 +3,7 @@ import { RideOfferStatus, rideOfferStatusDisplay, type RideOfferSummary } from "
 import ProfilePicture from "@shared/components/ProfilePicture";
 import { Link } from "react-router";
 import { ArrowRight } from "lucide-react";
+import { X } from "lucide-react";
 import { formatDepartureDateTime } from "@shared/utils/formatDateTime";
 import { NeighborhoodsLabels } from "@shared/types/neighborhoods";
 
