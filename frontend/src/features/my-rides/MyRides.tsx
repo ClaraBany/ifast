@@ -152,9 +152,7 @@ export default function MyRides() {
             ) : (
               <>
                 {myBookings.length === 0 && myRequests.length === 0 ? (
-                  <p className="no-content">
-                    Você não possui nenhuma carona como passageiro.
-                  </p>
+                  <p className="no-content">Você não possui nenhuma carona como passageiro.</p>
                 ) : (
                   <>
                     {requestsNeedingAction.length > 0 && (
