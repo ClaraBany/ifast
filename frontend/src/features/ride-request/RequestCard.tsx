@@ -1,5 +1,6 @@
 import RequestIcon from "@assets/card-icons/request.png";
 import { ArrowRight } from "lucide-react";
+import { X } from "lucide-react";
 import { Link } from "react-router";
 import ProfilePicture from "@shared/components/ProfilePicture";
 import { formatDepartureDateTime } from "@shared/utils/formatDateTime";
