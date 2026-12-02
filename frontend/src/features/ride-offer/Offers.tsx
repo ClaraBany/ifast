@@ -48,7 +48,7 @@ export default function Offers() {
           <LoaderCircle className="animate-spin text-primary" size={40} />
         </div>
       ) : (
-        <div className="mb-16 cards-grid">
+        <div className="cards-grid mb-16">
           {offers.length === 0 ? (
             <p className="no-content">
               Não encontramos nenhuma oferta. {hasFilters ? "Tente remover os filtros" : "Por favor volte mais tarde"}

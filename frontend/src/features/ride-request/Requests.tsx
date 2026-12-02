@@ -54,7 +54,7 @@ export default function Requests() {
           <LoaderCircle className="animate-spin text-primary" size={40} />
         </div>
       ) : (
-        <div className="mb-16 cards-grid">
+        <div className="cards-grid mb-16">
           {requests.length === 0 ? (
             <p className="no-content">
               Não encontramos nenhum pedido. {hasFilters ? "Tente remover os filtros" : "Volte mais tarde"}

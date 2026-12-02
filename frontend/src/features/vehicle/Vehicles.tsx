@@ -35,7 +35,7 @@ export default function Vehicles() {
       <title>Veículos</title>
       <PageHeader title="Meus veículos" />
 
-      <div className="mb-16 cards-grid">
+      <div className="cards-grid mb-16">
         {vehicles.length === 0 ? (
           <p className="no-content">Você ainda não tem nenhum veículo cadastrado.</p>
         ) : (
