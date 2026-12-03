@@ -77,7 +77,7 @@ export default function OfferForm({ recurring = false }: { recurring?: boolean }
   });
 
   const date = useWatch({ control, name: "date" });
-  const dateLimit = useWatch({ control, name: "date" });
+  const dateLimit = useWatch({ control, name: "dateLimit" });
   const departureTime = useWatch({ control, name: "departureTime" });
   const returnTime = useWatch({ control, name: "returnTime" });
 
